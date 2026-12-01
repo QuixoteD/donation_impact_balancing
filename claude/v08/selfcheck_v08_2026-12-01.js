@@ -9,7 +9,9 @@ const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const V7 = path.join(ROOT, "index.html");
-const V8 = path.join(__dirname, "gisi_allocation_dashboard_v08_draft_2026-12-01.html");
+const V8 = path.join(__dirname, process.argv[2] || "gisi_allocation_dashboard_v08-1_draft_2026-12-01.html");
+// Prices for new items supplied by the user on 1 December 2026 (null = not yet set).
+const NEW_PRICES = process.argv[2] ? { garden: null, sensitise: null } : { garden: 400, sensitise: 50 };
 const SHOTS = path.join(__dirname, "screens");
 let fails = 0;
 function check(ok, msg) { console.log((ok ? "PASS " : "FAIL ") + msg); if (!ok) fails++; }
@@ -23,7 +25,7 @@ function check(ok, msg) { console.log((ok ? "PASS " : "FAIL ") + msg); if (!ok) 
 
   // 2. No storage or network APIs in the v8 source
   const banned = ["localStorage", "sessionStorage", "indexedDB", "fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "document.cookie", "<link", "src=\"http", "@import"];
-  banned.forEach(b => check(src8.indexOf(b) < 0, "v8 source does not use " + b));
+  banned.concat(["TO CONFIRM", "[draft]", "draft rule", "Moyamba"]).forEach(b => check(src8.indexOf(b) < 0, "v8 source does not use " + b));
 
   const browser = await chromium.launch();
   const ctx = await browser.newContext();
@@ -52,7 +54,7 @@ function check(ok, msg) { console.log((ok ? "PASS " : "FAIL ") + msg); if (!ok) 
     check(v8.rec[p.id] === v7.start[p.id], "recommended share unchanged for " + p.id);
   });
   v8.items.filter(i => !v7.parts.find(p => p.id === i.id)).forEach(i => {
-    check(i.price === null && i.ev === "unrated" && i.status === "not-run" && v8.rec[i.id] === 0, "new item " + i.id + " has no price, no rating, not-run, 0% by default");
+    check(i.price === NEW_PRICES[i.id] && i.ev === "unrated" && i.status === "not-run" && v8.rec[i.id] === 0, "new item " + i.id + " price " + i.price + " as supplied, no rating, not-run, 0% by default");
   });
   check(JSON.stringify(v7.refs) === JSON.stringify(v8.refs), "reference list identical to v7 (" + v8.refs.length + " entries)");
   check(JSON.stringify(v7.presets) === JSON.stringify(v8.presets), "gift presets unchanged");
