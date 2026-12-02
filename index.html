@@ -71,7 +71,7 @@ legend{font-weight:700;font-size:18px;margin-bottom:6px;padding:0}
 .prof h4{font-size:16px;margin:12px 0 4px}
 .prof ul{margin:0;padding-left:20px}
 .prof li{margin:0 0 4px}
-.prof .gap{font-weight:700}
+.prof .gap{font-weight:400}
 .prof .with{background:var(--paper);border-radius:8px;padding:10px 12px;margin-top:12px}
 
 /* comparison */
@@ -155,7 +155,7 @@ details.paste summary{cursor:pointer;font-weight:700;min-height:44px;display:fle
 
 /* FAQ, ideas, notes */
 .faq details{border-bottom:1px solid var(--pale);padding:4px 0}
-.faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.faq summary{cursor:pointer;font-weight:700;padding:11px 0}
 .faq details p{max-width:90ch}
 .ideas ul{padding-left:22px;max-width:90ch}
 .ideas li{margin:0 0 8px}
@@ -215,6 +215,25 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
 .sumgrp td:first-child{padding-left:8px}
 .sumitem td:first-child{padding-left:22px}
 
+/* steps */
+.stepnav{background:var(--mist);border-top:1px solid var(--pale)}
+.stepnav ol{display:flex;flex-wrap:wrap;gap:0 22px;margin:0;padding:4px 0;list-style:none}
+.stepnav a{display:inline-block;min-height:44px;line-height:44px;font-weight:700}
+.intro{padding:36px 0 34px}
+.intro .facts{max-width:72ch}
+.intro .note h2{font-size:17px;margin:0 0 4px}
+.step{padding:40px 0;border-top:1px solid var(--pale)}
+.step.alt{background:var(--mist)}
+.step h2{font-size:28px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;font-size:21px;flex:none}
+.hint{max-width:75ch;margin:0 0 14px;font-size:18px}
+.step.alt .prof,.step.alt .tot,.step.alt .fsum{background:var(--paper)}
+.step.alt .prof .with{background:var(--mist)}
+.step.alt .core{background:var(--paper)}
+.opt .could{display:block;margin-top:6px}
+.prof .why summary{cursor:pointer;font-weight:700;padding:10px 0}
+.iprice{margin:4px 0 0;font-weight:700}
+
 @media print{
   .ribbon{position:static}
   .ctrl button,.toggle,.chip,.seg,.rm,.toc{display:none}
@@ -231,71 +250,71 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
     <div class="draft">Draft for discussion</div>
   </div>
   <div class="tri" aria-hidden="true"><span style="background:#ff6b00"></span><span style="background:#66ba00"></span><span style="background:#009ed1"></span></div>
-  <div class="aud"><div class="wrap">
-    <p><strong>For Corus fundraising staff.</strong> Use this page to prepare a conversation with a donor or a fundraising partner, compare funding packages, and record money raised because of GISI.</p>
-    <nav aria-label="On this page"><ul class="toc">
-      <li><a href="#child">The next child</a></li>
-      <li><a href="#compare">Compare packages</a></li>
-      <li><a href="#build">Build a mix</a></li>
-      <li><a href="#track">Record GISI-influenced income</a></li>
-      <li><a href="#faq">Donor questions</a></li>
-      <li><a href="#notes">Sources</a></li>
-    </ul></nav>
-  </div></div>
+  <nav class="stepnav" aria-label="Steps on this page"><div class="wrap"><ol>
+    <li><a href="#s1">1. Gift size</a></li>
+    <li><a href="#s2">2. Who to help</a></li>
+    <li><a href="#s3">3. Package</a></li>
+    <li><a href="#s4">4. Result</a></li>
+    <li><a href="#s5">5. Event and record</a></li>
+    <li><a href="#faq">Donor questions</a></li>
+    <li><a href="#notes">Sources</a></li>
+  </ol></div></nav>
 </header>
 
 <main>
-  <section class="wrap open" aria-labelledby="h1">
-    <div>
-      <h1 id="h1">The next child GISI reaches</h1>
-      <p class="lead" id="storyLead"></p>
-      <div id="storyBody" class="measure"></div>
-      <div class="note" role="note" aria-labelledby="useh">
-        <h3 id="useh">How gifts are used</h3>
-        <p>Under Corus policy, gifts raised from the public go to Corus's unrestricted funds. This page shows what a gift of a given size makes possible in GISI and where a donor's support is directed in spirit. It does not restrict a gift, and it is not an offer or a commitment on how a gift will be spent. A donor can also leave part of a gift, shown as "Give where most needed", for Corus to direct across its work.</p>
-      </div>
+  <section class="intro" aria-labelledby="h1"><div class="wrap">
+    <h1 id="h1">What a gift to girls' schooling in Sierra Leone can pay for</h1>
+    <p class="lead" id="storyLead"></p>
+    <div id="storyBody" class="measure"></div>
+    <ul class="facts" id="facts" aria-label="Key figures"></ul>
+    <div class="note" role="note" aria-labelledby="useh">
+      <h2 id="useh">How gifts are used</h2>
+      <p>Gifts from the public go to Corus's unrestricted funds. This page shows what a gift could pay for. It does not restrict the gift and does not promise how it will be spent.</p>
     </div>
-    <div>
-      <div class="gift">
-        <h2 id="giftLabel">Size of gift</h2>
-        <div class="seg" id="presets" role="group" aria-labelledby="giftLabel"></div>
-        <div class="other">
-          <label for="custom">Other amount, US$</label>
-          <input id="custom" type="number" min="1" step="1" inputmode="numeric">
-        </div>
-      </div>
-      <ul class="facts" id="facts" aria-label="Sierra Leone in figures"></ul>
-    </div>
-  </section>
+    <p class="hint" style="margin-top:18px">For Corus fundraising staff. Work through the five steps with a donor or a fundraising partner.</p>
+  </div></section>
 
-  <section class="wrap sec" id="child" aria-labelledby="childh">
-    <h2 id="childh">Who the next child is</h2>
-    <p class="measure">Choose what the donor cares about. The profiles, the packages compared below and the parts highlighted in the mix builder follow the choice. It changes no price and claims no additional effect.</p>
+  <section class="step" id="s1" aria-labelledby="s1h"><div class="wrap">
+    <h2 id="s1h"><span class="num" aria-hidden="true">1</span>Choose the gift size</h2>
+    <div class="seg" id="presets" role="group" aria-labelledby="s1h"></div>
+    <div class="other">
+      <label for="custom">Other amount, US$</label>
+      <input id="custom" type="number" min="1" step="1" inputmode="numeric">
+    </div>
+  </div></section>
+
+  <section class="step alt" id="s2" aria-labelledby="s2h"><div class="wrap">
+    <h2 id="s2h"><span class="num" aria-hidden="true">2</span>Choose who the donor wants to help</h2>
+    <p class="hint">Tick one or more. This changes what the page shows, not the prices.</p>
     <fieldset>
-      <legend>Donor interests</legend>
+      <legend class="sr">Who the donor wants to help</legend>
       <div class="checks" id="interests"></div>
     </fieldset>
-    <p id="intStatus" aria-live="polite" class="measure"></p>
+    <p id="intStatus" aria-live="polite"></p>
     <div class="profiles" id="profiles"></div>
-  </section>
+  </div></section>
 
-  <section class="wrap sec" id="compare" aria-labelledby="cmph">
-    <h2 id="cmph">Compare funding packages</h2>
-    <p class="measure" id="cmpIntro"></p>
-    <div class="tscroll" role="region" aria-labelledby="cmph" tabindex="0">
-      <table class="cmp" id="cmpTable"></table>
-    </div>
-  </section>
+  <section class="step" id="s3" aria-labelledby="s3h"><div class="wrap">
+    <h2 id="s3h" tabindex="-1"><span class="num" aria-hidden="true">3</span>Choose a package</h2>
+    <p class="hint">Each package shares out the gift in a different way. The prices are the same in all of them.</p>
+    <fieldset>
+      <legend class="sr">Package</legend>
+      <div class="opts" id="pkgOpts"></div>
+    </fieldset>
+    <p class="ownmix" id="ownMix" hidden>Own mix, set in step 4. Choose a package to replace it.</p>
+    <details class="custom" id="cmpBox">
+      <summary id="cmph">Compare packages side by side</summary>
+      <p class="measure" id="cmpIntro" style="margin-top:8px"></p>
+      <div class="tscroll" role="region" aria-labelledby="cmph" tabindex="0">
+        <table class="cmp" id="cmpTable"></table>
+      </div>
+    </details>
+  </div></section>
 
-  <section class="sec" id="build" aria-labelledby="buildh">
+  <section class="step alt" id="s4" aria-labelledby="s4h">
     <div class="wrap">
-      <h2 id="buildh" tabindex="-1">Build a mix across the four pathways</h2>
-      <p class="measure">GISI works along four pathways: with girls and families, with schools, with communities and with government systems. A donor can also leave part of a gift for Corus to direct where it is most needed. Most conversations need only a starting package. The shares show where a donor's support is directed in spirit, not a restriction on the gift.</p>
-      <fieldset class="startq">
-        <legend>Start from a package</legend>
-        <div class="opts" id="pkgOpts"></div>
-        <p class="ownmix" id="ownMix" hidden>Own mix, customised below. Choose a package to replace it.</p>
-      </fieldset>
+      <h2 id="s4h" tabindex="-1"><span class="num" aria-hidden="true">4</span>See what the gift pays for</h2>
+      <p class="hint">GISI helps in four ways: with girls and families, with schools, with communities and with government. A donor can also leave part of a gift for Corus to use where it is most needed.</p>
     </div>
     <div class="ribbon" aria-label="The mix at a glance" role="region">
       <div class="wrap in">
@@ -307,18 +326,12 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
       </div>
     </div>
     <div class="wrap">
-      <details class="custom" id="customise">
-        <summary>Customise further</summary>
-        <p class="measure" style="margin-top:8px">Move a pathway slider to change how much of the gift goes along that pathway; the other pathways adjust so the total stays at 100%. Open a pathway to divide its share between its parts: moving a part gives to or takes from the other parts of the same pathway only.</p>
-        <div class="tools" id="presetBtns"></div>
-        <div id="levels"></div>
-      </details>
       <div class="sgrid">
         <div>
-          <h3 id="sumh">What a gift of this size makes possible</h3>
+          <h3 id="sumh">What this gift could pay for</h3>
           <div class="tscroll">
           <table>
-            <caption class="sr">Allocation and what it could pay for, by part</caption>
+            <caption class="sr">What the gift could pay for, by part</caption>
             <thead><tr><th scope="col">Part</th><th scope="col">Could pay for</th><th scope="col" class="n">Amount</th></tr></thead>
             <tbody id="sumRows"></tbody>
             <tfoot><tr><th scope="row">Total</th><td id="sumPct"></td><td class="n" id="sumTotal"></td></tr></tfoot>
@@ -326,93 +339,97 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
           </div>
         </div>
         <div>
-          <h3>Strength of the research behind the mix</h3>
+          <h3>How strong the research is</h3>
           <div class="evbars" id="evbars"></div>
-          <p>Ratings are Corus's reading of the research on each kind of activity, mostly from outside Sierra Leone. They rate the activity, not GISI's own results. New parts have no rating yet.</p>
+          <p>Corus's reading of research on each kind of activity, mostly from other countries. It rates the activity, not GISI's own results.</p>
         </div>
       </div>
-      <div class="panel">
-        <h3 id="goalh">Fundraising goal</h3>
-        <p>Set an event or campaign goal in the current mix and see what any amount raised so far still pays for.</p>
-        <fieldset><legend style="font-size:16px">Set the goal as</legend><div class="checks" id="goalTypes"></div></fieldset>
-        <div class="fgrid">
-          <div class="field"><label for="goalVal" id="goalValLabel">Goal, US$</label><input id="goalVal" type="number" min="1" step="1" inputmode="numeric"></div>
-          <div class="field"><label for="raised">Raised so far, US$ (optional)</label><input id="raised" type="number" min="0" step="1" inputmode="numeric"></div>
-        </div>
-        <p id="goalOut" aria-live="polite"></p>
-        <div class="tscroll" id="goalWrap" hidden>
-          <table>
-            <caption class="sr">What the goal and the amount raised so far could pay for, by part</caption>
-            <thead><tr><th scope="col">Part</th><th scope="col">At the goal</th><th scope="col" id="goalRaisedHead">With the amount raised so far</th></tr></thead>
-            <tbody id="goalRows"></tbody>
-          </table>
-        </div>
-        <p>Plan events in line with the GISI fundraising calendar: the Sierra Leone academic year, the Christmas giving peak and campaign launch dates set by the Corus fundraising team.</p>
-      </div>
+      <details class="custom" id="customise">
+        <summary>Change the mix</summary>
+        <p class="measure" style="margin-top:8px">Move a slider. The others adjust so the total stays at 100%. Open a section to share its money between its parts. <span id="menuCount"></span></p>
+        <div class="tools" id="presetBtns"></div>
+        <div id="levels"></div>
+      </details>
     </div>
   </section>
 
-  <section class="wrap sec" id="track" aria-labelledby="trackh">
-    <h2 id="trackh">Record GISI-influenced income</h2>
-    <p class="measure">Gifts raised from the public stay unrestricted within Corus. This record lists money raised in conversations where GISI featured. The GISI team decides how much of it to attribute to GISI, so that it can report income influenced by the programme as well as what the programme costs. Nothing is stored or sent. The record lasts only while this page is open: copy it before you close the page, and paste it back in to continue.</p>
+  <section class="step" id="s5" aria-labelledby="s5h"><div class="wrap">
+    <h2 id="s5h"><span class="num" aria-hidden="true">5</span>Plan an event and record what is raised</h2>
     <div class="panel">
-      <h3>Add an entry</h3>
+      <h3 id="goalh">Set a goal</h3>
+      <p>See what the goal, and the money raised so far, would pay for in the mix above.</p>
+      <fieldset><legend style="font-size:16px">Set the goal as</legend><div class="checks" id="goalTypes"></div></fieldset>
+      <div class="fgrid">
+        <div class="field"><label for="goalVal" id="goalValLabel">Goal, US$</label><input id="goalVal" type="number" min="1" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="raised">Raised so far, US$ (optional)</label><input id="raised" type="number" min="0" step="1" inputmode="numeric"></div>
+      </div>
+      <p id="goalOut" aria-live="polite"></p>
+      <div class="tscroll" id="goalWrap" hidden>
+        <table>
+          <caption class="sr">What the goal and the money raised so far could pay for, by part</caption>
+          <thead><tr><th scope="col">Part</th><th scope="col">At the goal</th><th scope="col" id="goalRaisedHead">With the money raised so far</th></tr></thead>
+          <tbody id="goalRows"></tbody>
+        </table>
+      </div>
+      <p>Time events to the GISI fundraising calendar: the Sierra Leone school year, the Christmas giving peak and the campaign dates set by the Corus fundraising team.</p>
+    </div>
+    <div class="panel">
+      <h3>Record money raised</h3>
+      <p>Gifts stay unrestricted within Corus. List the money raised where GISI was part of the conversation; the GISI team decides how much to count. Nothing is saved: copy the list before closing the page.</p>
       <div class="fgrid">
         <div class="field"><label for="tDate">Date</label><input id="tDate" type="date"></div>
         <div class="field"><label for="tEvent">Event or campaign</label><input id="tEvent" type="text" maxlength="120" autocomplete="off"></div>
-        <div class="field"><label for="tBy">Raised by (staff member or partner)</label><input id="tBy" type="text" maxlength="80" autocomplete="off"></div>
+        <div class="field"><label for="tBy">Raised by</label><input id="tBy" type="text" maxlength="80" autocomplete="off"></div>
         <div class="field"><label for="tAmt">Amount, US$</label><input id="tAmt" type="number" min="0" step="0.01" inputmode="decimal"></div>
         <div class="field"><label for="tStatus">Status</label><select id="tStatus"></select></div>
         <div class="field"><label for="tPkg">Package discussed</label><select id="tPkg"></select></div>
-        <div class="field"><span style="font-weight:700">Donor interests</span><span class="ro" id="tInt"></span></div>
+        <div class="field"><span style="font-weight:700">Who the donor wants to help</span><span class="ro" id="tInt"></span></div>
       </div>
-      <div class="btnrow">
-        <button type="button" class="chip" id="tAdd">Add to record</button>
-      </div>
+      <div class="btnrow"><button type="button" class="chip" id="tAdd">Add to the list</button></div>
       <p class="status" id="tStatusMsg" aria-live="polite"></p>
+      <div class="totals" id="totals" aria-live="polite"></div>
+      <div class="tscroll">
+        <table id="logTable">
+          <caption class="sr">Money raised where GISI was part of the conversation</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Event or campaign</th><th scope="col">Raised by</th><th scope="col" class="n">Amount</th><th scope="col">Status</th><th scope="col">Who to help</th><th scope="col">Package</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+          <tbody id="logRows"></tbody>
+        </table>
+      </div>
+      <div class="tscroll" id="breakdown"></div>
+      <div class="btnrow">
+        <button type="button" class="chip" id="cpTsv">Copy for a spreadsheet</button>
+        <button type="button" class="chip" id="cpSum">Copy summary for the education team</button>
+        <button type="button" class="chip" id="prLog">Print summary</button>
+        <button type="button" class="chip" id="clrLog">Clear the list</button>
+      </div>
+      <p class="status" id="cpStatus" aria-live="polite"></p>
+      <details class="paste">
+        <summary>Carry on an earlier list</summary>
+        <div class="field"><label for="pasteBox">Paste a list copied for a spreadsheet</label><textarea id="pasteBox"></textarea></div>
+        <div class="btnrow"><button type="button" class="chip" id="pasteGo">Add the pasted entries</button></div>
+      </details>
+      <h4 style="font-size:17px;margin:18px 0 8px">Summary for the education team</h4>
+      <pre class="fsum" id="logPrint" tabindex="0" aria-label="Summary for the education team"></pre>
     </div>
-    <div class="totals" id="totals" aria-live="polite"></div>
-    <div class="tscroll">
-      <table id="logTable">
-        <caption class="sr">Entries in the record of GISI-influenced income</caption>
-        <thead><tr><th scope="col">Date</th><th scope="col">Event or campaign</th><th scope="col">Raised by</th><th scope="col" class="n">Amount</th><th scope="col">Status</th><th scope="col">Donor interests</th><th scope="col">Package</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
-        <tbody id="logRows"></tbody>
-      </table>
-    </div>
-    <div class="tscroll" id="breakdown"></div>
-    <div class="btnrow">
-      <button type="button" class="chip" id="cpTsv">Copy record for a spreadsheet</button>
-      <button type="button" class="chip" id="cpSum">Copy summary for the education team</button>
-      <button type="button" class="chip" id="prLog">Print summary</button>
-      <button type="button" class="chip" id="clrLog">Clear record</button>
-    </div>
-    <p class="status" id="cpStatus" aria-live="polite"></p>
-    <details class="paste">
-      <summary>Continue an earlier record</summary>
-      <div class="field"><label for="pasteBox">Paste a record copied for a spreadsheet</label><textarea id="pasteBox"></textarea></div>
-      <div class="btnrow"><button type="button" class="chip" id="pasteGo">Add pasted entries</button></div>
-    </details>
-    <h3 style="font-size:19px;margin:18px 0 8px">Summary for the education team</h3>
-    <pre class="fsum" id="logPrint" tabindex="0" aria-label="Summary for the education team"></pre>
-  </section>
+  </div></section>
 
-  <section class="wrap sec faq" id="faq" aria-labelledby="faqh">
-    <h2 id="faqh">Common donor questions</h2>
+  <section class="step alt faq" id="faq" aria-labelledby="faqh"><div class="wrap">
+    <h2 id="faqh">Questions donors ask</h2>
     <div id="faqList"></div>
-  </section>
+  </div></section>
 
-  <section class="wrap sec ideas" aria-labelledby="ideash">
-    <h2 id="ideash">Ideas under consideration</h2>
-    <p class="measure">Further options a donor with a specific interest might fund. They have no price and no evidence rating, are not part of the menu above, and are listed for discussion only.</p>
+  <section class="step ideas" aria-labelledby="ideash"><div class="wrap">
+    <h2 id="ideash">Ideas under discussion</h2>
+    <p class="hint">Not priced and not on the menu yet.</p>
     <ul id="ideaList"></ul>
-  </section>
+  </div></section>
 
-  <section class="wrap sec notes" id="notes" aria-labelledby="noteh">
-    <h2 id="noteh">About these figures</h2>
-    <p class="disc">Prices are set by Corus and include delivery. The page shows what a gift could buy and how many pupils it could reach. It does not estimate GISI's own effect on attendance, dropout, or learning: that comes from GISI's evaluation, not from this page. Much of the research comes from other countries, and "Why it matters" is Corus's own view. Descriptions of the children GISI reaches this year come from the GISI programme team. The packages are illustrations built from GISI's unit prices. Pupil numbers use Sierra Leone's national averages of about 257 pupils per school, roughly half of them girls, and 37 pupils per teacher (MBSSE, 2025); some pupils are reached by more than one part, so the numbers should not be added together. Parts without a price or evidence rating are marked. Under Corus policy, gifts raised from the public go to unrestricted funds. The page is for illustration only and is not an offer, a restriction or a commitment on how a gift will be spent.</p>
-    <h2 style="font-size:24px;margin:20px 0 10px">References</h2>
+  <section class="step alt notes" id="notes" aria-labelledby="noteh"><div class="wrap">
+    <h2 id="noteh">About the figures</h2>
+    <p class="disc">Corus sets the prices, which include delivery. The page shows what a gift could buy. It does not show GISI's effect on attendance or learning; GISI's evaluation measures that. Most of the research comes from other countries, and "Why it matters" is Corus's view. Pupil numbers use national averages of about 257 pupils per school and 37 per teacher (MBSSE, 2025); some pupils are counted under more than one part. The packages are examples built from the same prices. Descriptions of the children GISI reaches this year come from the GISI programme team.</p>
+    <h3 style="font-size:20px;margin:20px 0 10px">References</h3>
     <ol class="refs" id="refs"></ol>
-  </section>
+  </div></section>
 </main>
 
 <footer>
@@ -435,18 +452,18 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
    cost, why, evidence (display text).
    ===================================================================== */
 var DATA = {
- version: "Version 10 draft, 2 December 2026 (10-1)",
+ version: "Version 11, 2 December 2026",
 
  groups: [
-  {id:"family", name:"With girls and families", color:"#ff6b00", tint:"#FFF0E6",
+  {id:"family", short:"girls and families", name:"With girls and families", color:"#ff6b00", tint:"#FFF0E6",
    blurb:"Paid to or for one girl or her family."},
-  {id:"school", name:"With schools", color:"#66ba00", tint:"#F0F8E6",
+  {id:"school", short:"schools", name:"With schools", color:"#66ba00", tint:"#F0F8E6",
    blurb:"Paid per school, reaching every child in it."},
-  {id:"community", name:"With communities", color:"#009ed1", tint:"#E6F5FA",
+  {id:"community", short:"communities", name:"With communities", color:"#009ed1", tint:"#E6F5FA",
    blurb:"Paid for work with the families and leaders around a school."},
-  {id:"system", name:"With government systems", color:"#194169", tint:"#E8ECF1", onColor:"#ffffff",
+  {id:"system", short:"government systems", name:"With government systems", color:"#194169", tint:"#E8ECF1", onColor:"#ffffff",
    blurb:"Paid to strengthen district and national staff and records."},
-  {id:"corus", name:"Give where most needed (Corus decides)", color:"#6B3FA0", tint:"#F0EAF7", onColor:"#ffffff",
+  {id:"corus", short:"where most needed", name:"Give where most needed (Corus decides)", color:"#6B3FA0", tint:"#F0EAF7", onColor:"#ffffff",
    blurb:"Corus directs this share to where it is most needed across its work, in line with its impact priorities and the opportunities that arise."}
  ],
 
@@ -464,14 +481,14 @@ var DATA = {
  payroll: {teachersChecked:2791, corrections:1341},
 
  story: {
-  lead:"In Sierra Leone, the next child GISI reaches is most likely a girl moving up to secondary school, where the risk of child labour is higher. Others are children coming back to learning through community learning centres, and children with disabilities (GISI programme team).",
+  lead:"Sierra Leone's 13,444 schools enrol about 3.45 million pupils, 1.78 million of them girls (MBSSE, 2025).",
   body:[
-   "GISI, the Girls in School Initiative, is run by Corus International with the Ministry of Basic and Senior Secondary Education, the Teaching Service Commission and district education staff. It finds each child through the government's own records. Wi De Ya, the Ministry's school reporting system, records daily attendance, so that when a girl stops attending, the school is alerted, a case worker visits, and the family is linked to the help it needs.",
-   "No single payment keeps a child in school. GISI brings support together around each child along four pathways: with her family, her school, her community and the government systems that pay teachers and track attendance. The Ministry keeps the school's records after the programme ends."
+   "The Girls in School Initiative (GISI) finds girls at risk of leaving school and pays for what keeps them there. Corus International runs it with the Ministry of Basic and Senior Secondary Education, the Teaching Service Commission and district education staff.",
+   "Wi De Ya, the Ministry's school reporting system, shows when a girl stops attending. A case worker then visits, and the family is linked to the help it needs.",
+   "This school year, most of the children GISI newly reaches are girls moving into secondary school, where the risk of child labour is higher. Others are children coming back through community learning centres, and children with disabilities (GISI programme team)."
   ],
   facts:[
-   {big:"13,444 schools", text:"enrol about 3.45 million pupils nationally, 1.78 million of them girls (MBSSE, 2025)."},
-   {big:"1,088 teachers", text:"working in schools but missing from the payroll were found when 2,791 teachers were checked in the 300-school phase of Wi De Ya (CGA Technologies, 2023)."},
+   {big:"1,088 teachers", text:"working in schools but missing from the payroll were found when Wi De Ya checked 2,791 teachers in 300 schools (CGA Technologies, 2023)."},
    {big:"More than 100 children", text:"have joined community learning centres in Kambia (GISI programme team)."}
   ]
  },
@@ -483,7 +500,7 @@ var DATA = {
    way:"The costs of a girl's schooling can be the reason her family keeps her at home; a scholarship meets them for a year. Once she reaches puberty, a safe, private latrine can decide whether she stays through the school day. In Uganda, clubs combining life skills and vocational training for adolescent girls sharply reduced teen pregnancy and early marriage four years on (Bandiera et al., 2020).",
    gap:""},
   {id:"clc", label:"Children returning through community learning centres", pkg:"clc",
-   who:"Some of the additional learners GISI reaches this year are out-of-school children returning through community learning centres. In Kambia, more than 100 new children have joined through CLCs (GISI programme team).",
+   who:"Some of the additional learners GISI reaches this year are out-of-school children returning through community learning centres. In Kambia, more than 100 new children have joined these centres (GISI programme team).",
    way:"A child coming back to learning returns to the same family and community. GISI's priced support for this group is the work with the community around a school.",
    gap:"Support to the centres themselves is not yet a priced part of this menu."},
   {id:"labour", label:"Children at risk of child labour", pkg:"labour",
@@ -503,22 +520,22 @@ var DATA = {
  /* Packages: illustrative mixes built from the unit prices below. Each mix must total 100. */
  packages: [
   {id:"recommended", name:"GISI recommended mix", interest:null,
-   purpose:"Half on monthly cash for the families of the girls most at risk; the rest on the records, visits, scholarships and district work that find those girls and keep them attending.",
+   purpose:"Half on monthly cash. The rest on the records, visits, scholarships and district work that find girls and keep them in school.",
    mix:{case:10, cash:50, referral:5, wrap:5, kits:0, mgmt:5, digitise:10, target:5, infra:0, retention:0, baseline:0, garden:0, sensitise:0, lgcap:5, payroll:5}},
   {id:"secondary", name:"Into secondary school", interest:"secondary",
-   purpose:"Cash and scholarships to meet the costs of staying on, with sessions and pads for adolescent girls.",
+   purpose:"Cash and scholarships to help girls stay on, with sessions and reusable pads.",
    mix:{case:10, cash:35, referral:5, wrap:10, kits:5, mgmt:15, digitise:10, target:5, infra:0, retention:0, baseline:0, garden:0, sensitise:0, lgcap:5, payroll:0}},
   {id:"clc", name:"Back to learning", interest:"clc",
-   purpose:"Community work around a school, with the follow-up, referrals and cash that keep a returning child in class.",
+   purpose:"Community work, home visits, referrals and cash for children coming back to learning.",
    mix:{case:15, cash:30, referral:10, wrap:0, kits:0, mgmt:0, digitise:10, target:5, infra:0, retention:0, baseline:5, garden:0, sensitise:20, lgcap:5, payroll:0}},
   {id:"labour", name:"Away from child labour", interest:"labour",
-   purpose:"Cash to offset a child's earnings, conditions set by a survey of local farm work, and follow-up at home.",
+   purpose:"Cash to make up for a child's lost earnings, a survey of farm work, and home visits.",
    mix:{case:15, cash:45, referral:5, wrap:0, kits:0, mgmt:0, digitise:10, target:10, infra:0, retention:0, baseline:5, garden:0, sensitise:5, lgcap:5, payroll:0}},
   {id:"disability", name:"Included in school", interest:"disability",
-   purpose:"Home visits and links to services for children who need more than a school can offer, with cash for the family.",
+   purpose:"Home visits, links to services such as clinics, and cash for the family.",
    mix:{case:25, cash:30, referral:25, wrap:0, kits:0, mgmt:0, digitise:10, target:5, infra:0, retention:0, baseline:0, garden:0, sensitise:0, lgcap:5, payroll:0}},
   {id:"systems", name:"Systems that last", interest:"systems",
-   purpose:"School records, risk lists, district workshops and payroll corrections that stay with government.",
+   purpose:"School records, risk lists, district workshops and payroll checks that stay with government.",
    mix:{case:10, cash:0, referral:0, wrap:0, kits:0, mgmt:0, digitise:30, target:15, infra:0, retention:5, baseline:0, garden:0, sensitise:0, lgcap:20, payroll:20}}
  ],
 
@@ -529,9 +546,9 @@ var DATA = {
   needed: 2,
   minSharePct: 1,
   parts: [
-   {label:"targeting", items:["digitise","target"]},
-   {label:"follow-up", items:["case","referral"]},
-   {label:"support to the family", items:["cash"]}
+   {label:"finding girls at risk", items:["digitise","target"]},
+   {label:"home follow-up", items:["case","referral"]},
+   {label:"cash for the family", items:["cash"]}
   ]
  },
 
@@ -550,35 +567,35 @@ var DATA = {
  },
 
  items: [
- {id:"case", group:"family", label:"Home visits", price:30, status:"run", ev:"moderate",
+ {id:"case", short:"A case worker visits a girl who has stopped attending, to find out why and agree how she returns.", group:"family", label:"Home visits", price:30, status:"run", ev:"moderate",
   unit:"home visit", units:"home visits", one:"one home visit", reach:null,
   refs:["haimovich2021","idinsight2018"], lens:["secondary","labour","disability"],
   what:"US$30 pays for one visit by a case worker to the home of a girl whom Wi De Ya shows has stopped attending, to find out why and agree with her family how she returns.",
   cost:"US$30 a visit.",
   why:"At US$30, a visit costs about the same as one month of cash for one girl. A visit is often the first time anyone from the school system has sat with the family about this girl. It turns an absence record into a reason, and a reason into a plan.",
   evidence:"No trial isolates the effect of home visits by case workers. In Guatemala, a randomised trial of an early-warning system that gave schools lists of students at risk cut dropout between primary and lower secondary by 1.3 percentage points, or 4%; the effect was 1.9 points for boys and 0.7 points for girls, and the effect for girls was not statistically significant (Haimovich, Vazquez and Adelman, 2021). In Rajasthan, Educate Girls' volunteers, visiting door to door, enrolled 768 of 837 eligible out-of-school girls (92%); that is a before-and-after result, not a causal estimate (IDinsight, 2018)."},
- {id:"cash", group:"family", label:"Monthly cash for families", price:29, status:"run", ev:"strong",
+ {id:"cash", short:"A monthly mobile-money payment to the family of a girl at risk of leaving school, paid while she attends.", group:"family", label:"Monthly cash for families", price:29, status:"run", ev:"strong",
   unit:"monthly payment", units:"monthly payments", one:"one girl's monthly payment", reach:null,
   refs:["baird2014","baird2011","angrist2023"], lens:["secondary","labour"],
   what:"US$29 pays one month's mobile-money transfer to the caregiver of a girl at risk of leaving school, paid while she attends. US$290 supports one girl for a school year.",
   cost:"US$29 a girl a month; US$290 for a school year of 10 months.",
   why:"The most direct relief to a household budget. It offsets what a girl might earn, or what her family would save by keeping her at home, and it keeps the family in contact with the school. It is the most expensive part per girl, so it does most good when it reaches the girls who would otherwise leave.",
   evidence:"A review of 35 studies found that conditional and unconditional transfers both raise enrolment and attendance, that monitored and enforced conditions give larger effects, and that effects on learning are small (Baird et al., 2014). In Malawi, transfers to adolescent girls conditional on attendance cut dropout more than unconditional transfers and produced better English reading than unconditional transfers, while unconditional transfers did more to delay marriage and pregnancy among girls who left school (Baird, McIntosh and Ozler, 2011). A review of over 200 impact evaluations found that cash transfers raised schooling but not learning, at relatively high cost (Angrist et al., 2023)."},
- {id:"referral", group:"family", label:"Links to other services", price:5, status:"run", ev:"moderate",
+ {id:"referral", short:"A case worker links a child to a service GISI does not provide, such as a clinic, and checks the child was seen.", group:"family", label:"Links to other services", price:5, status:"run", ev:"moderate",
   unit:"child linked to a service", units:"children linked to a service", one:"linking one child to a service", reach:null,
   refs:["bajaria2020","lowell2011"], lens:["labour","disability"],
   what:"US$5 pays for a case worker to connect one child, boy or girl, to a service GISI does not provide, such as a clinic, child protection or a food programme, and to check the child was seen.",
   cost:"US$5 a child.",
   why:"Many reasons a child leaves school lie outside the school. Referral lets GISI draw on services that already exist instead of rebuilding them, so a home visit can end in a remedy. Most families need none; for a child facing illness, violence, or hunger it can decide whether they return.",
   evidence:"In Tanzania's Kizazi Kipya programme for orphans and vulnerable children, community case workers made about 147,000 referrals. Within 90 days, 89% of children's referrals to child protection teams were completed, against 48% of referrals to HIV services, and case workers with more experience did better; this is an analysis of programme records, not a trial (Bajaria et al., 2020). In a randomised trial of Child FIRST in the United States, where a care coordinator links families to services, families obtained 91% of the services they wanted against 33% under usual care, and were less likely to be involved with child protection three years later (Lowell et al., 2011)."},
- {id:"wrap", group:"family", label:"Sessions on periods, rights and parenting", price:697, status:"run", ev:"moderate",
+ {id:"wrap", short:"A school's first year of sessions on periods, child rights and parenting.", group:"family", label:"Sessions on periods, rights and parenting", price:697, status:"run", ev:"moderate",
   unit:"school's first year of sessions", units:"schools' first year of sessions", one:"one school's first year of sessions", reach:"school",
   refs:["bandiera2020","cluver2018","geeap2023"], lens:["secondary"],
   what:"About US$697 pays for a school's first year of sessions: menstrual health for girls, child rights and how to report violence safely, positive parenting for caregivers, and a share of training the session leaders.",
   cost:"About US$697 a school for the first year, including a share of training the session leaders; US$488 a year after that.",
   why:"Cash changes what a family can afford; these sessions aim to change what a family and a girl believe is possible and safe. The effect is slow to show and hard to count; where it takes hold, it is likely to outlast the transfer.",
   evidence:"In Uganda, clubs combining life skills and vocational training for adolescent girls sharply reduced teen pregnancy, early marriage or cohabitation, and sex against a girl's will four years on, in a randomised trial (Bandiera et al., 2020). In a randomised trial in South Africa, a 14-session parenting programme for families with adolescents cut abuse reported by caregivers by about 45% five to nine months later; abuse reported by adolescents did not fall significantly (Cluver et al., 2018). The Global Education Evidence Advisory Panel rates teaching socio-emotional and life skills, and safeguarding students from violence, as 'promising but limited evidence' (GEEAP, 2023)."},
- {id:"kits", group:"family", label:"Reusable menstrual pads", price:11, status:"not-run", ev:"mixed",
+ {id:"kits", short:"A local tailor sews a girl's set of reusable pads, which lasts about three years.", group:"family", label:"Reusable menstrual pads", price:11, status:"not-run", ev:"mixed",
   unit:"girl's set of pads", units:"girls' sets of pads", one:"one girl's set of pads", reach:null,
   refs:["betsu2024","phillipshoward2016"], lens:["secondary"],
   what:"US$11 pays a local tailor to sew one girl's set of reusable pads, which lasts about three years.",
@@ -586,35 +603,35 @@ var DATA = {
   why:"Pads remove a monthly reason to stay at home. Their value is dignity as much as attendance, and each girl receives them directly.",
   evidence:"A 2024 review of 16 randomised and non-randomised trials found that menstrual hygiene programmes improved attendance, dropout, and menstrual knowledge, although results vary and most programmes paired products with education (Betsu et al., 2024). In a pilot randomised trial in 30 Kenyan schools, cups or pads did not reduce school dropout; cups lowered sexually transmitted infections and bacterial vaginosis, while the effect of pads on infections was smaller and not statistically significant (Phillips-Howard et al., 2016)."},
 
- {id:"mgmt", group:"school", label:"Scholarships for girls", price:100, status:"run", ev:"moderate",
+ {id:"mgmt", short:"One girl's scholarship for a school year.", group:"school", label:"Scholarships for girls", price:100, status:"run", ev:"moderate",
   unit:"girl's scholarship for a year", units:"girls' scholarships for a year", one:"one girl's scholarship for a year", reach:null,
   refs:["kremer2004"], lens:["secondary"],
   what:"US$100 pays one girl's scholarship for a school year.",
   cost:"US$100 a girl for a school year.",
   why:"A scholarship meets costs of a girl's schooling for a year, so those costs are less likely to be the reason her family keeps her at home. It also tells her and her family that the school expects her to continue.",
   evidence:"In a randomised trial in Kenya, a merit scholarship for adolescent girls paid school fees and a grant for school supplies to girls who scored well on exams. Girls' exam scores rose by an average of 0.12 to 0.19 standard deviations; boys, who could not win, and girls with low earlier scores, who were unlikely to win, also gained, and both pupil and teacher attendance rose in the schools taking part (Kremer, Miguel and Thornton, 2004)."},
- {id:"digitise", group:"school", label:"Attendance records for a school", price:750, status:"run", ev:"limited",
+ {id:"digitise", short:"A tablet, data and training so a school records daily attendance in Wi De Ya.", group:"school", label:"Attendance records for a school", price:750, status:"run", ev:"limited",
   unit:"school equipped", units:"schools equipped", one:"one school's equipment", reach:"school",
   refs:["adelman2018"], lens:["systems"],
   what:"US$750 equips one school to record enrolment and daily attendance in Wi De Ya, the Ministry's school reporting system: one tablet, a charger, a year of mobile data, and training for the two staff who keep the register.",
   cost:"US$750 a school, including the first year of mobile data.",
   why:"Families do not see it, but every other part depends on it: without daily records there is no alert, no visit, no payment on attendance, and no payroll check. The Ministry keeps the school's records after the programme ends.",
   evidence:"In Guatemala and Honduras, models built on administrative school records correctly identified 80% of sixth-grade students who would drop out within a year (Adelman et al., 2018). This shows the records can find the children at risk; the benefit depends on what is done with them."},
- {id:"target", group:"school", label:"Lists of girls most at risk", price:5, status:"run", ev:"moderate",
+ {id:"target", short:"A learner ranked by risk, so schools know who needs a visit, cash or a referral.", group:"school", label:"Lists of girls most at risk", price:5, status:"run", ev:"moderate",
   unit:"learner on the risk lists", units:"learners on the risk lists", one:"one learner on the risk lists", reach:null,
   refs:["haimovich2021","aiken2022"], lens:["secondary","labour","systems"],
   what:"US$5 per learner pays for ranking learners by risk from their Wi De Ya records and sending each school and district a regular list of who needs a visit, cash or a referral.",
   cost:"US$5 a learner.",
   why:"Every other part of the programme goes further when it reaches the girls who would otherwise leave, while there is still time to act. It is cheap per learner and wide in reach; each child feels it only through the adults who act on it.",
   evidence:"In Guatemala, a randomised trial of an early-warning system run mostly with existing government staff reduced dropout by about 4% at under US$3 per student, although the effect for girls alone was small and not statistically significant (Haimovich, Vazquez and Adelman, 2021). In Togo, a simulation found that targeting cash with phone data left out 4% to 21% fewer eligible poor people than targeting by area, but more than a full social registry would have (Aiken et al., 2022)."},
- {id:"infra", group:"school", label:"Girls' latrine block", price:5000, status:"not-run", ev:"moderate",
+ {id:"infra", short:"A separate latrine block for girls, with handwashing, at one school.", group:"school", label:"Girls' latrine block", price:5000, status:"not-run", ev:"moderate",
   unit:"school latrine block", units:"school latrine blocks", one:"one school's latrine block", reach:"school",
   refs:["kazianga2013","adukia2017","geeap2023"], lens:["secondary"],
   what:"US$5,000 pays for a separate latrine block for girls, with handwashing, at one school, sited by a gender-safety audit.",
   cost:"US$5,000 a school.",
   why:"A safe, private latrine can decide whether a girl stays through the school day or goes home, particularly once she reaches puberty. It serves every girl in the school for years.",
   evidence:"In Burkina Faso, a regression-discontinuity study found that 'girl-friendly' schools with separate latrines and other features raised enrolment by 19 percentage points, 5 points more for girls than boys, and raised test scores (Kazianga et al., 2013). In India, latrines raised the enrolment of pubescent girls mainly where they were sex-specific, and only sex-specific latrines narrowed the gap with boys; test scores did not rise (Adukia, 2017). The Global Education Evidence Advisory Panel rates school buildings provided alone, when other problems are not addressed, as a 'bad buy' for learning (GEEAP, 2023)."},
- {id:"retention", group:"school", label:"Attendance awards for rural teachers", price:100, status:"not-run", ev:"moderate",
+ {id:"retention", short:"An award for a rural teacher with fewer than six unauthorised absences in a school year.", group:"school", label:"Attendance awards for rural teachers", price:100, status:"not-run", ev:"moderate",
   unit:"teacher's award for a year", units:"teachers' awards for a year", one:"one teacher's award", reach:"teacher",
   refs:["pugatch2014","duflo2012"], lens:["systems"],
   what:"US$100 pays one rural teacher's award for a school year with fewer than six unauthorised absences, checked against Wi De Ya records.",
@@ -622,21 +639,21 @@ var DATA = {
   why:"A girl cannot learn in a classroom without a teacher. Rural schools lose teachers first and see the most absence, so a reward for turning up keeps the rest of the programme from resting on an empty classroom. The award is paid only for good attendance, so no money goes to a teacher who was absent; some awards will reward teachers who would have attended anyway.",
   evidence:"In The Gambia, a study comparing schools either side of the distance threshold found that a salary premium of 30% to 40% for teachers in remote schools raised the share of qualified teachers by 10 percentage points and cut the number of pupils per qualified teacher by 27 (Pugatch and Schroeder, 2014). In a randomised trial in NGO-run non-formal schools in rural India, paying teachers according to camera-verified daily attendance cut teacher absence by 21 percentage points and raised pupils' test scores by 0.17 standard deviations (Duflo, Hanna and Ryan, 2012)."},
 
- {id:"baseline", group:"community", label:"Community survey before cash starts", price:770, status:"not-run", ev:"limited",
+ {id:"baseline", short:"A survey of the families around a school, so cash conditions fit the harvest season.", group:"community", label:"Community survey before cash starts", price:770, status:"not-run", ev:"limited",
   unit:"school community surveyed", units:"school communities surveyed", one:"one school community's survey", reach:"school",
   refs:["ici2021"], lens:["labour"],
   what:"US$770 pays for a survey of the families around one school, finding where children work on farms so that the attendance conditions on cash are ones a family can meet in the harvest season.",
   cost:"US$770 a school, once, before cash begins.",
   why:"It makes the conditions on cash fit local reality, so a family is not asked for something it cannot do in harvest season. Its value is in the design of everything that follows rather than in any direct service.",
   evidence:"In child labour monitoring and remediation systems in West African cocoa, the share of interviewed children identified in hazardous work ranged from 0.5% to 27% between projects in Cote d'Ivoire and from 2.5% to 60% in Ghana. Farm visits found children who had been absent at the home visit and not mentioned by their parents. In ICI's own system in Cote d'Ivoire, 38% of identified children reported no longer doing hazardous tasks at the first follow-up visit, with no comparison group (ICI, 2021). No rigorous study isolates the value of a baseline itself. Corus's reading: local prevalence varies too much to set conditions without one."},
- {id:"garden", group:"community", label:"School garden developed with the community", price:400, status:"not-run", ev:"unrated",
+ {id:"garden", short:"Support for the community around a school to develop a school garden.", group:"community", label:"School garden developed with the community", price:400, status:"not-run", ev:"unrated",
   unit:"school garden", units:"school gardens", one:"one school garden", reach:null,
   refs:[], lens:[],
   what:"US$400 pays for support to the community around one school to develop a school garden.",
   cost:"US$400 a school garden.",
   why:"",
   evidence:"No research has been reviewed for this part yet."},
- {id:"sensitise", group:"community", label:"Community sensitisation", price:50, status:"not-run", ev:"unrated",
+ {id:"sensitise", short:"Work with the community around a school on keeping children in school.", group:"community", label:"Community sensitisation", price:50, status:"not-run", ev:"unrated",
   unit:"community reached", units:"communities reached", one:"one community", reach:null,
   refs:[], lens:["labour","clc"],
   what:"US$50 pays for work with the community around one school on keeping children in school.",
@@ -644,14 +661,14 @@ var DATA = {
   why:"",
   evidence:"No research has been reviewed for this part yet."},
 
- {id:"lgcap", group:"system", label:"Workshops for district education staff", price:1000, status:"run", ev:"moderate",
+ {id:"lgcap", short:"A one-day workshop for district staff on using Wi De Ya data.", group:"system", label:"Workshops for district education staff", price:1000, status:"run", ev:"moderate",
   unit:"district workshop", units:"district workshops", one:"one district workshop", reach:null,
   refs:["reinikka2005","kuecken2015","muralidharan2021"], lens:["systems"],
   what:"US$1,000 pays for a one-day workshop for the staff of one district education office on using Wi De Ya data to target, monitor and pay schools and teachers.",
   cost:"US$1,000 a workshop.",
   why:"No girl sees it directly. When district staff can use the data themselves, the programme's methods can outlast the programme and shape how government spends its own, much larger, budget.",
   evidence:"In Uganda in the mid-1990s only about a fifth of the central government's capitation grants reached primary schools; publishing what each district received reduced the capture and raised enrolment, a result a later replication confirmed for enrolment but not for learning (Reinikka and Svensson, 2005; Kuecken and Valfort, 2015). In a randomised trial in Telangana, India, telling officials that delivery of a farm support payment would be checked through calls to farmers cut the number of farmers who missed their payment by 7.8%, at 3.6 cents per additional dollar delivered (Muralidharan et al., 2021)."},
- {id:"payroll", group:"system", label:"Payroll corrections", price:30, status:"run", ev:"moderate",
+ {id:"payroll", short:"One teacher added to or removed from the payroll after a staff check.", group:"system", label:"Payroll corrections", price:30, status:"run", ev:"moderate",
   unit:"payroll correction", units:"payroll corrections", one:"one payroll correction", reach:"payroll",
   refs:["cga2023","ladhani2018","muralidharan2017"], lens:["systems"],
   what:"US$30 pays for one teacher to be added to or removed from the payroll after the school's staff are checked against the payroll list, with the correction sent to the Ministry. GISI also supports the payroll steering committee and district verification visits.",
@@ -659,7 +676,7 @@ var DATA = {
   why:"Each name removed frees a salary that can pay a teacher who is in a classroom, and a working teacher brought onto the payroll is more likely to stay. No family sees it directly.",
   evidence:"Liberia's vetting of its 19,500 teachers identified 2,046 ghost teachers, removed 83% of them, and recouped US$2.3 million a year in salaries, according to an audit cited in a case study; a US$1 million grant supported the vetting and teacher testing (Ladhani and Sinclair, 2018). In India, 23.6% of teachers were absent on unannounced visits; the salaries paid for unauthorised absence cost about US$1.5 billion a year, and more frequent inspection was strongly associated with lower absence (Muralidharan et al., 2017)."},
 
- {id:"corus", group:"corus", label:"Give where most needed", price:null, status:"na", ev:"na", flex:true,
+ {id:"corus", short:"Corus uses this share where it is most needed across its work.", group:"corus", label:"Give where most needed", price:null, status:"na", ev:"na", flex:true,
   unit:"", units:"", one:"", reach:null, refs:[], lens:[],
   what:"Corus directs this share to where it is most needed across its work, which may or may not be GISI.",
   cost:"Not applicable: Corus decides how this share is used.",
@@ -859,12 +876,12 @@ function coreStatus(alloc){
     return c.items.reduce(function(s,i){return s+(alloc[i]||0);},0)>=R.minSharePct;
   }).map(function(c){return c.label;});
   var missing=R.parts.map(function(c){return c.label;}).filter(function(l){return present.indexOf(l)<0;});
-  var rule=(R.needed>=n?"all "+n:"any "+R.needed+" of "+n)+" of "+listJoin(R.parts.map(function(c){return c.label;}));
   var ok=present.length>=R.needed, t;
-  if(ok&&missing.length===0) t="Your mix includes GISI's core: "+listJoin(present)+".";
-  else if(ok) t="Your mix includes GISI's core under GISI's rule ("+rule+"): it has "+listJoin(present)+", but not "+listJoin(missing)+".";
-  else t="Your mix does not include GISI's core. GISI's rule asks for "+rule+"; this mix has "+(present.length?"only "+listJoin(present):"none of them")+".";
-  return {ok:ok, text:t, short:ok?(missing.length?"Included ("+present.length+" of "+n+")":"Included"):"Not included"};
+  var need=R.needed>=n?"all "+n:"at least "+R.needed+" of "+n;
+  if(ok&&missing.length===0) t="This mix has all of GISI's basics: "+listJoin(present)+".";
+  else if(ok) t="This mix has "+present.length+" of GISI's "+n+" basics: "+listJoin(present)+". It leaves out "+listJoin(missing)+".";
+  else t="This mix is missing GISI's basics. It needs "+need+": "+listJoin(R.parts.map(function(c){return c.label;}))+".";
+  return {ok:ok, text:t, short:ok?(missing.length?"Yes ("+present.length+" of "+n+")":"Yes"):"No"};
 }
 function evShare(alloc, keys){return ITEMS.reduce(function(s,p){return s+(keys.indexOf(p.ev)>=0?alloc[p.id]:0);},0);}
 function notRunShare(alloc){return ITEMS.reduce(function(s,p){return s+(p.status==="not-run"?alloc[p.id]:0);},0);}
@@ -889,10 +906,10 @@ function build(){
   document.getElementById("storyLead").textContent=DATA.story.lead;
   var sb=document.getElementById("storyBody");DATA.story.body.forEach(function(t){sb.appendChild(el("p",null,t));});
   var run=ITEMS.filter(function(p){return p.status==="run";}).length, notRun=ITEMS.filter(function(p){return p.status==="not-run";}).length;
-  sb.appendChild(el("p",null,"The menu below says what a dollar buys. "+words(run)+" parts have run in GISI; "+lower1(words(notRun))+" are priced but have not yet run in GISI, and are marked."));
+  document.getElementById("menuCount").textContent=words(run)+" parts have run in GISI; "+lower1(words(notRun))+" have not run yet and are marked.";
   var fl=document.getElementById("facts");
   DATA.story.facts.forEach(function(f){var li=el("li");li.appendChild(el("strong",null,f.big));li.appendChild(document.createTextNode(f.text));fl.appendChild(li);});
-  document.getElementById("versionLine").textContent="Draft for discussion. "+DATA.version+". No payment is taken and nothing entered is stored or sent.";
+  document.getElementById("versionLine").textContent="Draft for discussion. "+DATA.version+". No payment is taken and nothing entered is saved or sent.";
 
   var pr=document.getElementById("presets");
   DATA.presets.forEach(function(v){
@@ -919,14 +936,14 @@ function build(){
   DATA.packages.forEach(function(k){
     var l=el("label",{"class":"opt"}), r=el("input",{type:"radio",name:"pkgOpt",value:k.id});
     r.addEventListener("change",function(){if(r.checked){state.alloc=copy(k.mix);render();}});
-    var t=el("span");t.appendChild(el("strong",null,k.name));t.appendChild(document.createTextNode(k.purpose));
+    var t=el("span");t.appendChild(el("strong",null,k.name));t.appendChild(document.createTextNode(k.purpose));t.appendChild(el("span",{"class":"could",id:"po-"+k.id}));
     l.appendChild(r);l.appendChild(t);po.appendChild(l);
   });
   var pb=document.getElementById("presetBtns");
   function chip(text,fn){var b=el("button",{type:"button","class":"chip"},text);b.addEventListener("click",fn);pb.appendChild(b);}
   chip("Split equally",function(){state.alloc=equalSplit(IDS);render();});
   DATA.groups.forEach(function(G){
-    chip("All to "+lower1(G.name.replace(/^With /,"")),function(){
+    chip("All to "+G.short,function(){
       var ids=ITEMS.filter(function(p){return p.group===G.id;}).map(function(p){return p.id;});
       var eq=equalSplit(ids),o={};IDS.forEach(function(i){o[i]=eq[i]||0;});state.alloc=o;render();
     });
@@ -950,7 +967,7 @@ function build(){
     body.appendChild(h);
     var gc=el("div",{"class":"ctrl"});
     var gm=el("button",{type:"button","class":"tint","aria-label":"Decrease "+G.name+" by 5 percentage points"},"-");
-    var gr=el("input",{type:"range","class":"sl",min:"0",max:"100",step:"1",id:"rng-pw-"+G.id,"aria-label":"Share of the gift for the pathway "+G.name});
+    var gr=el("input",{type:"range","class":"sl",min:"0",max:"100",step:"1",id:"rng-pw-"+G.id,"aria-label":"Share of the gift for "+G.name});
     var gp=el("button",{type:"button","class":"tint","aria-label":"Increase "+G.name+" by 5 percentage points"},"+");
     gr.style.setProperty("--c",G.color);
     gm.addEventListener("click",function(){setPathway(G.id,groupShares(state.alloc).pct[G.id]-5);render();});
@@ -960,10 +977,10 @@ function build(){
     sec.appendChild(body);
     var fold=el("details",{"class":"fold",id:"fold-"+G.id}), fs=el("summary"), fsl=el("span");
     if(groupIds(G.id).length<2) fold.hidden=true;
-    fsl.appendChild(el("span",null,"Parts within "+lower1(G.name)));fsl.appendChild(el("span",{"class":"fstate",id:"fs-"+G.id}));fs.appendChild(fsl);fold.appendChild(fs);
+    fsl.appendChild(el("span",null,"Share between the parts"));fsl.appendChild(el("span",{"class":"fstate",id:"fs-"+G.id}));fs.appendChild(fsl);fold.appendChild(fs);
     var fin=el("div",{"class":"fold-in"});
     fin.appendChild(el("p",{id:"fi-"+G.id}));
-    var ch=el("div",{"class":"chips"}), eqb=el("button",{type:"button","class":"chip"},"Split equally within this pathway");
+    var ch=el("div",{"class":"chips"}), eqb=el("button",{type:"button","class":"chip"},"Split equally between these parts");
     eqb.addEventListener("click",function(){var ids=groupIds(G.id),T=ids.reduce(function(s,i){return s+state.alloc[i];},0),w={};ids.forEach(function(i){w[i]=1;});var d=distribute(T,w,ids),n=copy(state.alloc);ids.forEach(function(i){n[i]=d[i];});state.alloc=n;render();});
     ch.appendChild(eqb);fin.appendChild(ch);
     fold.appendChild(fin);sec.appendChild(fold);
@@ -971,7 +988,8 @@ function build(){
       var row=el("article",{"class":"item",id:"item-"+p.id,"aria-labelledby":"h-"+p.id});
       var a=el("div");
       a.appendChild(el("h4",{id:"h-"+p.id},p.label));
-      a.appendChild(el("p",{"class":"idesc"},p.what));
+      a.appendChild(el("p",{"class":"idesc"},p.short));
+      if(p.price!=null) a.appendChild(el("p",{"class":"iprice"},"US$"+p.price.toLocaleString("en-GB")+" per "+p.unit));
       if(p.status==="not-run") a.appendChild(el("p",{"class":"menu"},"Not yet run in GISI."+(p.price==null?" Price not yet set.":"")+(p.ev==="unrated"?" Evidence rating not yet set.":"")));
       a.appendChild(el("p",{"class":"hlbadge",id:"hl-"+p.id,hidden:""}));
       row.appendChild(a);
@@ -990,9 +1008,9 @@ function build(){
       v.appendChild(top);v.appendChild(el("p",{"class":"iunits",id:"un-"+p.id}));
       row.appendChild(v);
       var more=el("div",{"class":"more"});
-      var tg=el("button",{type:"button","class":"toggle","aria-expanded":"false","aria-controls":"det-"+p.id},"Why it matters, evidence, and price");
+      var tg=el("button",{type:"button","class":"toggle","aria-expanded":"false","aria-controls":"det-"+p.id},"More: what it pays for, why, research");
       var det=el("div",{"class":"detail",id:"det-"+p.id,hidden:""});
-      var c1=el("div");if(p.why){c1.appendChild(el("h5",null,"Why it matters"));c1.appendChild(el("p",null,p.why));}
+      var c1=el("div");c1.appendChild(el("h5",null,"What it pays for"));c1.appendChild(el("p",null,p.what));if(p.why){c1.appendChild(el("h5",null,"Why it matters"));c1.appendChild(el("p",null,p.why));}
       var c2=el("div");c2.appendChild(el("h5",null,"What the research says"));c2.appendChild(el("p",{"class":"ev"},"Evidence: "+DATA.evidence[p.ev]));c2.appendChild(el("p",null,p.evidence));
       var c3=el("div");c3.appendChild(el("h5",null,"Price"));c3.appendChild(el("p",null,p.cost));c3.appendChild(el("p",{id:"ill-"+p.id}));
       det.appendChild(c1);det.appendChild(c2);det.appendChild(c3);
@@ -1042,7 +1060,7 @@ function render(){
   renderCompare(cents);
 
   var pkg=matchPkg(state.alloc);
-  document.getElementById("rtotal").textContent="Gift size: "+money(cents)+". Total allocated: "+total+"%."+(pkg?" Package: "+pkg.name+".":" Own mix.");
+  document.getElementById("rtotal").textContent="Gift: "+money(cents)+". "+total+"% shared out. "+(pkg?"Package: "+pkg.name+".":"Own mix.");
   document.getElementById("sumTotal").textContent=money(cents);
   document.getElementById("sumPct").textContent=total+"%";
   var rows=document.getElementById("sumRows");rows.innerHTML="";
@@ -1057,14 +1075,14 @@ function render(){
     var rng=document.getElementById("rng-"+p.id), T=gs.pct[p.group];
     rng.max=String(Math.max(T,1)); rng.value=String(pct); rng.disabled=T<=0;
     rng.style.setProperty("--p",(T>0?pct/T*100:0)+"%");
-    rng.setAttribute("aria-valuetext",pct+"% of the gift, "+(T>0?Math.round(pct/T*100):0)+"% of the pathway, "+money(c));
+    rng.setAttribute("aria-valuetext",pct+"% of the gift, "+(T>0?Math.round(pct/T*100):0)+"% of this section, "+money(c));
     document.getElementById("mn-"+p.id).disabled=T<=0||pct<=0;
     document.getElementById("pl-"+p.id).disabled=T<=0||pct>=T;
     document.getElementById("un-"+p.id).textContent=b.main;
     document.getElementById("ill-"+p.id).textContent=b.illus;
     var hits=state.interests.filter(function(i){return p.lens.indexOf(i)>=0;}), badge=document.getElementById("hl-"+p.id);
     document.getElementById("item-"+p.id).classList.toggle("hl",hits.length>0);
-    if(hits.length){badge.textContent="Relevant to: "+intLabels(hits).join("; ");badge.removeAttribute("hidden");}
+    if(hits.length){badge.textContent="Matches: "+intLabels(hits).join("; ");badge.removeAttribute("hidden");}
     else{badge.textContent="";badge.setAttribute("hidden","");}
     if(pct>0){
       var tr=el("tr",{"class":"sumitem"});
@@ -1092,10 +1110,11 @@ function render(){
     gr.setAttribute("aria-valuetext",gp+"% of the gift, "+money(gs.cents[G.id]));
     var its=ITEMS.filter(function(p){return p.group===G.id;}), on=its.filter(function(p){return state.alloc[p.id]>0;}).length;
     var rel=its.filter(function(p){return state.interests.some(function(i){return p.lens.indexOf(i)>=0;});}).length;
-    document.getElementById("fs-"+G.id).textContent=(gp?on+" of "+its.length+" parts chosen":"No share yet")+(rel?"; "+rel+" relevant to the donor's interests":"");
-    document.getElementById("fi-"+G.id).textContent=gp?"Shares below are percentages of the whole gift; together they make up this pathway's "+gp+"%, "+money(gs.cents[G.id])+".":"Give this pathway a share with the slider above before dividing it between its parts.";
+    document.getElementById("fs-"+G.id).textContent=(gp?on+" of "+its.length+" parts used":"No share yet")+(rel?"; "+rel+" match the donor's choice":"");
+    document.getElementById("fi-"+G.id).textContent=gp?"These parts share this section's "+gp+"%, "+money(gs.cents[G.id])+". Each shows its share of the whole gift.":"Give this section a share with the slider above first.";
   });
   document.querySelectorAll("input[name=pkgOpt]").forEach(function(r){r.checked=!!pkg&&r.value===pkg.id;});
+  DATA.packages.forEach(function(k){document.getElementById("po-"+k.id).textContent=money(cents)+" could pay for: "+topLines(k.mix,cents,3).map(lower1).join("; ")+".";});
   document.getElementById("ownMix").hidden=!!pkg;
   document.getElementById("reading").textContent=pkg?pkg.name+": "+pkg.purpose:reading(gs.pct);
   var core=coreStatus(state.alloc), ce=document.getElementById("core");
@@ -1103,6 +1122,7 @@ function render(){
 
   var eb=document.getElementById("evbars");eb.innerHTML="";
   Object.keys(DATA.evidence).forEach(function(k){
+    if(!ep[k]) return;
     eb.appendChild(el("p",null,DATA.evidence[k]+": "+ep[k]+"% of the gift"));
     var bar=el("div",{"class":"evbar","aria-hidden":"true"});var f=el("span");f.style.width=ep[k]+"%";bar.appendChild(f);eb.appendChild(bar);
   });
@@ -1113,20 +1133,20 @@ function render(){
 
   clearTimeout(liveTimer);
   liveTimer=setTimeout(function(){
-    document.getElementById("live").textContent="Gift size "+money(cents)+". Total allocated "+total+"%. "+(core.ok?"GISI core included.":"GISI core not included.");
+    document.getElementById("live").textContent="Gift size "+money(cents)+". Total allocated "+total+"%. "+(core.ok?"GISI basics included.":"GISI basics missing.");
   },500);
 }
 
 function reading(s){
-  if(s.corus>=50) return "Most of this gift is left for Corus to direct where it is most needed. The other shares show where the donor's support is directed in spirit.";
-  if(s.family>=60) return "Most of this mix pays for cash, visits, sessions and pads that reach individual girls and families this school year, where the research on attendance is strongest for cash. It reaches fewer children per dollar than school or district work, and most of it is spent within the year.";
-  if(s.system>=40) return "Most of this mix pays for district workshops and payroll corrections. Few girls see it this year; it works through government staff and budgets, and its research comes mostly from other countries.";
+  if(s.corus>=50) return "Most of this gift is left for Corus to use where it is most needed.";
+  if(s.family>=60) return "Most of this mix goes straight to girls and families this school year. Cash has the strongest research rating on the menu.";
+  if(s.system>=40) return "Most of this mix works through district staff and the payroll. Few girls see it this year; it lasts because government keeps it.";
   if(s.community>=40){
     var com=ITEMS.filter(function(p){return p.group==="community";});
-    return "Most of this mix goes to work with communities."+(com.every(function(p){return p.status!=="run";})?" None of it has yet run in GISI.":"");
+    return "Most of this mix goes to work with communities."+(com.every(function(p){return p.status!=="run";})?" None of it has run in GISI yet.":"");
   }
-  if(s.school>=50) return "Most of this mix pays for school records, scholarships, targeting and latrines; each girl feels it less directly than a visit or a payment.";
-  return "This mix is spread across families, schools and government, as GISI is: school data finds the girl, the school and case worker act, and cash and referrals address the reason she is missing school.";
+  if(s.school>=50) return "Most of this mix goes to schools. A girl feels it less directly than a visit or a payment.";
+  return "This mix is spread across the ways GISI helps: records find the girl, a case worker visits, and cash helps the family.";
 }
 
 /* ---------- profiles ---------- */
@@ -1138,33 +1158,28 @@ function topLines(mix, cents, n){
 function renderProfiles(cents){
   var host=document.getElementById("profiles");host.innerHTML="";
   var show=state.interests.length?state.interests:DATA.interests.map(function(i){return i.id;});
-  document.getElementById("intStatus").textContent=state.interests.length?"Showing "+lower1(words(show.length))+" of "+lower1(words(DATA.interests.length))+" profiles.":"No interest chosen: all "+lower1(words(show.length))+" profiles are shown.";
+  document.getElementById("intStatus").textContent=state.interests.length?"Showing "+lower1(words(show.length))+" of "+lower1(words(DATA.interests.length))+".":"Nothing ticked, so all "+lower1(words(show.length))+" are shown.";
   show.forEach(function(id){
     var I=INT[id], k=PKG[I.pkg], card=el("article",{"class":"prof","aria-labelledby":"pf-"+id});
     card.appendChild(el("h3",{id:"pf-"+id},I.label));
     card.appendChild(el("p",null,I.who));
-    card.appendChild(el("h4",null,"What stands in the way, and what helps"));
-    card.appendChild(el("p",null,I.way));
-    card.appendChild(el("h4",null,"How GISI responds, by pathway"));
-    var ul=el("ul");
-    DATA.groups.forEach(function(G){
-      var its=ITEMS.filter(function(p){return p.group===G.id&&p.lens.indexOf(id)>=0;});
-      if(its.length) ul.appendChild(el("li",null,G.name+": "+its.map(function(p){return lower1(p.label)+(p.status==="not-run"?" (not yet run)":"");}).join("; ")+"."));
-    });
-    card.appendChild(ul);
+    var its=ITEMS.filter(function(p){return p.lens.indexOf(id)>=0;});
+    card.appendChild(el("h4",null,"What GISI pays for"));
+    var ul=el("ul");its.forEach(function(p){ul.appendChild(el("li",null,p.label+(p.status==="not-run"?" (not run yet)":"")));});card.appendChild(ul);
     if(I.gap) card.appendChild(el("p",{"class":"gap"},I.gap));
     var w=el("div",{"class":"with"});
     w.appendChild(el("p",{style:"margin:0 0 4px;font-weight:700"},money(cents)+" in the "+k.name+" package could pay for:"));
     var ul2=el("ul");topLines(k.mix,cents,3).forEach(function(t){ul2.appendChild(el("li",null,t));});w.appendChild(ul2);
-    var b=el("button",{type:"button","class":"chip sm"},"Open "+k.name+" in the mix builder");
+    var b=el("button",{type:"button","class":"chip sm"},"Use the "+k.name+" package");
     b.addEventListener("click",function(){openPkg(k.id);});w.appendChild(b);
     card.appendChild(w);
+    var d=el("details",{"class":"why"});d.appendChild(el("summary",null,"Why this matters"));d.appendChild(el("p",null,I.way));card.appendChild(d);
     host.appendChild(card);
   });
 }
 function openPkg(id){
   state.alloc=copy(PKG[id].mix);render();
-  var h=document.getElementById("buildh");h.scrollIntoView({block:"start"});h.focus({preventScroll:true});
+  var h=document.getElementById("s4h");h.scrollIntoView({block:"start"});h.focus({preventScroll:true});
 }
 
 /* ---------- comparison ---------- */
@@ -1172,20 +1187,20 @@ function renderCompare(cents){
   var ids=["recommended"].concat(state.interests.map(function(i){return INT[i].pkg;}));
   if(!state.interests.length) ids=DATA.packages.map(function(k){return k.id;});
   var ks=ids.map(function(i){return PKG[i];});
-  document.getElementById("cmpIntro").textContent="Each package divides "+money(cents)+" in a different way, using the same unit prices. "+(state.interests.length?"The GISI recommended mix is shown with the packages for the interests chosen above.":"All packages are shown; choose donor interests above to narrow the comparison.");
+  document.getElementById("cmpIntro").textContent="How each package would share out "+money(cents)+". "+(state.interests.length?"Shown: the GISI recommended mix and the packages for the donor's choice in step 2.":"All packages are shown. Tick a choice in step 2 to show fewer.");
   var t=document.getElementById("cmpTable");t.innerHTML="";
   t.appendChild(el("caption",{"class":"sr"},"Funding packages compared for a gift of "+money(cents)));
   var th=el("thead"), hr=el("tr");hr.appendChild(el("th",{scope:"col"},"Package"));
   ks.forEach(function(k){var c=el("th",{scope:"col"});c.appendChild(el("span",{"class":"pk"},k.name));
     if(k.interest)c.appendChild(el("span",{"class":"for"},"For: "+lower1(INT[k.interest].label)));
-    var b=el("button",{type:"button","class":"chip sm"},"Open in the mix builder");b.addEventListener("click",function(){openPkg(k.id);});c.appendChild(b);
+    var b=el("button",{type:"button","class":"chip sm"},"Use this package");b.addEventListener("click",function(){openPkg(k.id);});c.appendChild(b);
     hr.appendChild(c);});
   th.appendChild(hr);t.appendChild(th);
   var tb=el("tbody");
   function row(label,cells,cls){var r=el("tr",cls?{"class":cls}:null);r.appendChild(el("th",{scope:"row"},label));cells.forEach(function(x){r.appendChild(el("td",null,x));});tb.appendChild(r);}
   var data=ks.map(function(k){var p=allocCents(cents,k.mix,IDS);return {k:k,parts:p,gs:groupShares(k.mix,p)};});
   row("Purpose",data.map(function(d){return d.k.purpose;}));
-  row("By pathway",data.map(function(){return "";}),"band");
+  row("By section",data.map(function(){return "";}),"band");
   DATA.groups.forEach(function(G){row(G.name,data.map(function(d){return d.gs.pct[G.id]+"%, "+money(d.gs.cents[G.id]);}));});
   row("What it could pay for",data.map(function(){return "";}),"band");
   ITEMS.forEach(function(p,i){
@@ -1195,7 +1210,7 @@ function renderCompare(cents){
   row("Checks",data.map(function(){return "";}),"band");
   row("Strong or moderate research",data.map(function(d){return evShare(d.k.mix,["strong","moderate"])+"% of the gift";}));
   row("Not yet run in GISI",data.map(function(d){return notRunShare(d.k.mix)+"% of the gift";}));
-  row("GISI core",data.map(function(d){return coreStatus(d.k.mix).short;}));
+  row("Has GISI basics",data.map(function(d){return coreStatus(d.k.mix).short;}));
   t.appendChild(tb);
 }
 
