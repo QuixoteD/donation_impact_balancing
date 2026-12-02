@@ -265,10 +265,6 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
     <p class="lead" id="storyLead"></p>
     <div id="storyBody" class="measure"></div>
     <ul class="facts" id="facts" aria-label="Key figures"></ul>
-    <div class="note" role="note" aria-labelledby="useh">
-      <h2 id="useh">How gifts are used</h2>
-      <p>Gifts from the public go to Corus's unrestricted funds. This page shows what a gift could pay for. It does not restrict the gift and does not promise how it will be spent.</p>
-    </div>
     <p class="hint" style="margin-top:18px">For Corus fundraising staff. Work through the five steps with a donor or a fundraising partner.</p>
   </div></section>
 
@@ -300,12 +296,16 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
       <div class="opts" id="pkgOpts"></div>
     </fieldset>
     <p class="ownmix" id="ownMix" hidden>Own mix, set in step 4. Choose a package to replace it.</p>
-    <details class="custom" id="cmpBox">
+    <details class="custom" id="cmpBox" open>
       <summary id="cmph">Compare packages side by side</summary>
       <p class="measure" id="cmpIntro" style="margin-top:8px"></p>
       <div class="tscroll" role="region" aria-labelledby="cmph" tabindex="0">
         <table class="cmp" id="cmpTable"></table>
       </div>
+      <h3 style="font-size:20px;margin:20px 0 8px">Results behind each part</h3>
+      <div id="resultsList" class="measure"></div>
+      <h3 style="font-size:20px;margin:20px 0 8px">Why it pays off later</h3>
+      <div id="longTerm" class="measure"></div>
     </details>
   </div></section>
 
@@ -444,7 +444,7 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
    cost, why, evidence (display text).
    ===================================================================== */
 var DATA = {
- version: "Version 11.2, 2 December 2026",
+ version: "Version 12, 2 December 2026",
 
  groups: [
   {id:"family", short:"girls and families", name:"With girls and families", color:"#ff6b00", tint:"#FFF0E6",
@@ -477,11 +477,12 @@ var DATA = {
   body:[
    "The Girls in School Initiative (GISI) finds girls at risk of leaving school and pays for what keeps them there. Corus International runs it with the Ministry of Basic and Senior Secondary Education, the Teaching Service Commission and district education staff.",
    "Wi De Ya, the Ministry's school reporting system, shows when a girl stops attending. A case worker then visits, and the family is linked to the help it needs.",
-   "This school year, most of the children GISI newly reaches are girls moving into secondary school, where the risk of child labour is higher. Others are children coming back through community learning centres, and children with disabilities (GISI programme team)."
+   "This school year, most of the children GISI newly reaches are girls moving into secondary school, where the risk of child labour is higher. Others are children coming back to school through accelerated learning, and children with disabilities (GISI programme team)."
   ],
   facts:[
+   {big:"2,129 girls", text:"were paid in 2025/26 in 78 schools across five districts; 97% of the first intake were paid for every month (GISI2 dashboards, October 2026)."},
    {big:"1,088 teachers", text:"working in schools but missing from the payroll were found when Wi De Ya checked 2,791 teachers in 300 schools (CGA Technologies, 2023)."},
-   {big:"More than 100 children", text:"have joined community learning centres in Kambia (GISI programme team)."}
+   {big:"110 of 111 girls", text:"who joined GISI from accelerated learning were still in school in July 2026 (99%), against 84% of the girls in their classes (GISI 2 endline evaluation, draft, July 2026)."}
   ]
  },
 
@@ -491,10 +492,10 @@ var DATA = {
    who:"Most of the additional learners GISI reaches in Sierra Leone this year are secondary-school learners (GISI programme team). Supporting the move to secondary school widens the options open to a girl later.",
    way:"The costs of a girl's schooling can be the reason her family keeps her at home; a scholarship meets them for a year. Once she reaches puberty, a safe, private latrine can decide whether she stays through the school day. In Uganda, clubs combining life skills and vocational training for adolescent girls sharply reduced teen pregnancy and early marriage four years on (Bandiera et al., 2020).",
    gap:""},
-  {id:"clc", label:"Children returning through community learning centres", pkg:"clc",
-   who:"Some of the additional learners GISI reaches this year are out-of-school children returning through community learning centres. In Kambia, more than 100 new children have joined these centres (GISI programme team).",
+  {id:"clc", label:"Children returning through accelerated learning", pkg:"clc",
+   who:"Some of the additional learners GISI reaches this year are out-of-school children returning through accelerated learning. 110 of 111 girls who joined GISI from accelerated learning were still in school in July 2026 (99%), against 84% of the girls in their classes (GISI 2 endline evaluation, draft, July 2026).",
    way:"A child coming back to learning returns to the same family and community. GISI's priced support for this group is the work with the community around a school.",
-   gap:"Support to the centres themselves is not yet a priced part of this menu."},
+   gap:"Accelerated learning itself is not yet a priced part of this menu."},
   {id:"labour", label:"Children at risk of child labour", pkg:"labour",
    who:"The secondary-school learners GISI reaches this year face a higher risk of child labour (GISI programme team).",
    way:"Cash offsets what a girl might earn, or what her family would save by keeping her at home. Farm work peaks in the harvest season, so attendance conditions on cash must be ones a family can meet then. In West African cocoa, the share of interviewed children identified in hazardous work ranged from 0.5% to 27% between projects in Cote d'Ivoire and from 2.5% to 60% in Ghana (ICI, 2021).",
@@ -683,12 +684,46 @@ var DATA = {
    a:["The Corus education team can give the current position, including Government of Sierra Leone policy and how GISI supports pregnant girls and young mothers to stay in or return to school."]},
   {q:"Why give cash?",
    a:["Cash offsets what a girl might earn, or what her family would save by keeping her at home, and in GISI it is paid while she attends. A review of 35 studies found that cash transfers raise enrolment and attendance, with larger effects where conditions are monitored and enforced, and small effects on learning (Baird et al., 2014)."]},
-  {q:"Why fund toilets or systems rather than a girl directly?",
-   a:["A latrine block serves every girl in a school for years; in India, latrines raised the enrolment of pubescent girls mainly where they were sex-specific (Adukia, 2017). GISI has not yet built latrines. System work, such as attendance records in Wi De Ya, is how GISI finds the girl who has stopped attending, and the Ministry keeps the records after the programme ends. The systems find the girl; the direct support helps keep her in school."]},
+  {q:"Can a donor fund toilets instead of a girl directly?",
+   a:["Yes, if that is what the donor wants. A latrine block serves every girl in a school, whether or not she is at risk of leaving. Because it is not targeted, it does less per dollar to keep girls in school than support aimed at the girls most at risk. A global panel rates school buildings provided on their own as a 'bad buy' for learning (GEEAP, 2023). GISI has not built latrines yet."]},
+  {q:"Why fund systems rather than a girl directly?",
+   a:["Wi De Ya, the Ministry's attendance records, is how GISI finds the girl who has stopped attending. The Ministry keeps the records after the programme ends."]},
   {q:"How much does it cost to keep a girl in school for a year?",
    a:["@CASHYEAR"]},
-  {q:"Can a donor choose exactly where a gift goes?",
-   a:["Under Corus policy, gifts raised from the public go to unrestricted funds. The mix on this page shows where a donor's support is directed in spirit; it does not restrict the gift. Questions about restricted gifts go to the Corus fundraising team."]}
+ ],
+
+ /* Results behind each part, GISI first, then other studies, then value for money. Only verified figures. */
+ results: {
+  cash:[
+   {tier:"GISI", text:"In the GISI pilot (2024/25), paid girls attended 88.2% of school days, against 86.3% for unpaid girls; girls aged 14 to 16 gained most, 3.5 percentage points (GISI pilot impact report, 2026)."},
+   {tier:"GISI", text:"In 2025/26, 1.8% of paid girls attended less than half their school days, against 3.5% of unpaid girls chosen at random from the same selection (GISI2 dashboards, 2026)."},
+   {tier:"Other studies", text:"A review of 35 studies found that cash transfers raise enrolment and attendance (Baird et al., 2014)."},
+   {tier:"Value for money", text:"Cash with a mother leader in Madagascar: 2.3 learning-adjusted years of schooling per US$100, in the top half of over 200 evaluations for both effect and cost (Angrist et al., 2024)."}],
+  "case":[
+   {tier:"GISI", text:"In the GISI pilot, 83% of girls who were followed up returned to regular attendance (GISI pilot impact report, 2026)."},
+   {tier:"Other studies", text:"In Rajasthan, volunteers visiting door to door enrolled 768 of 837 eligible out-of-school girls, 92% (IDinsight, 2018)."}],
+  referral:[
+   {tier:"Other studies", text:"In a United States trial, families with a care coordinator obtained 91% of the services they wanted, against 33% under usual care (Lowell et al., 2011)."}],
+  wrap:[
+   {tier:"Other studies", text:"In Uganda, clubs for adolescent girls sharply reduced teen pregnancy and early marriage four years on (Bandiera et al., 2020)."}],
+  mgmt:[
+   {tier:"Other studies", text:"In Kenya, a merit scholarship for girls raised exam scores by 0.12 to 0.19 standard deviations, and pupil and teacher attendance rose (Kremer, Miguel and Thornton, 2004)."},
+   {tier:"Value for money", text:"Merit scholarships for girls in Kenya: 1.7 learning-adjusted years of schooling per US$100, in the top half of over 200 evaluations for both effect and cost (Angrist et al., 2024)."}],
+  target:[
+   {tier:"Other studies", text:"In Guatemala, an early-warning system built on school records cut dropout by about 4%, at under US$3 per student (Haimovich, Vazquez and Adelman, 2021)."}],
+  retention:[
+   {tier:"Other studies", text:"In India, paying teachers by camera-checked attendance cut teacher absence by 21 percentage points and raised test scores by 0.17 standard deviations (Duflo, Hanna and Ryan, 2012)."},
+   {tier:"Value for money", text:"Camera monitoring of teacher attendance in India: 2.9 learning-adjusted years of schooling per US$100, in the top half of over 200 evaluations for both effect and cost (Angrist et al., 2024)."}],
+  lgcap:[
+   {tier:"Other studies", text:"In Telangana, India, telling officials that payments would be checked by phone cut missed payments by 7.8%, at 3.6 cents per extra dollar delivered (Muralidharan et al., 2021)."}],
+  payroll:[
+   {tier:"GISI", text:"Wi De Ya checked 2,791 teachers in 300 schools: 1,088 working teachers missing from the payroll were found and 253 names were removed (CGA Technologies, 2023)."},
+   {tier:"Other studies", text:"Liberia's teacher vetting removed ghost teachers and recouped US$2.3 million a year in salaries (Ladhani and Sinclair, 2018)."}]
+ },
+ tiers:["GISI","Other studies","Value for money"],
+ longTerm:[
+  {title:"Jobs and earnings", text:"Worldwide, each extra year of schooling raises earnings by about 9% a year; in sub-Saharan Africa the return is 10.5%, and returns for women are about 2 percentage points higher than for men (Psacharopoulos and Patrinos, 2018)."},
+  {title:"Economic growth", text:"Across countries, test scores one standard deviation higher go with growth in income per head about 2 percentage points a year higher over 40 years (Hanushek and Woessmann, 2012)."}
  ],
 
  references: [
@@ -696,6 +731,7 @@ var DATA = {
   {key:"adukia2017", text:"Adukia, A. (2017) 'Sanitation and education', American Economic Journal: Applied Economics, 9(2), pp. 23-59. Available at: https://doi.org/10.1257/app.20150083"},
   {key:"aiken2022", text:"Aiken, E., Bellue, S., Karlan, D., Udry, C. and Blumenstock, J.E. (2022) 'Machine learning and phone data can improve targeting of humanitarian aid', Nature, 603(7903), pp. 864-870. Available at: https://doi.org/10.1038/s41586-022-04484-9"},
   {key:"angrist2023", text:"Angrist, N., Evans, D.K., Filmer, D., Glennerster, R., Rogers, H. and Sabarwal, S. (2023) How to improve education outcomes most efficiently? A review of the evidence using a unified metric. Working Paper BSG-WP-2023/057. Oxford: Blavatnik School of Government, University of Oxford. Available at: https://www.bsg.ox.ac.uk/sites/default/files/2023-12/BSG-WP-2023-057%20How%20to%20Improve%20Education%20Outcomes%20Most%20Efficiently.pdf"},
+  {key:"angrist2024", text:"Angrist, N., Evans, D.K., Filmer, D., Glennerster, R., Rogers, H. and Sabarwal, S. (2024) How to improve education outcomes most efficiently? A review of the evidence using a unified metric. CGD Working Paper 558. Washington, DC: Center for Global Development. Available at: https://www.cgdev.org/publication/how-improve-education-outcomes-most-efficiently-evidence-review"},
   {key:"baird2014", text:"Baird, S., Ferreira, F.H.G., Ozler, B. and Woolcock, M. (2014) 'Conditional, unconditional and everything in between: a systematic review of the effects of cash transfer programmes on schooling outcomes', Journal of Development Effectiveness, 6(1), pp. 1-43. Available at: https://doi.org/10.1080/19439342.2014.890362"},
   {key:"baird2011", text:"Baird, S., McIntosh, C. and Ozler, B. (2011) 'Cash or condition? Evidence from a cash transfer experiment', Quarterly Journal of Economics, 126(4), pp. 1709-1753. Available at: https://doi.org/10.1093/qje/qjr032"},
   {key:"bajaria2020", text:"Bajaria, S., Abdul, R., Exavery, A., Minja, E., Charles, J., Mtenga, S., Jere, E. and Geubbels, E. (2020) 'Programmatic determinants of successful referral to health and social services for orphans and vulnerable children: a longitudinal study in Tanzania', PLoS ONE, 15(9), e0239163. Available at: https://doi.org/10.1371/journal.pone.0239163"},
@@ -703,9 +739,13 @@ var DATA = {
   {key:"betsu2024", text:"Betsu, B.D., Medhanyie, A.A., Gebrehiwet, T.G. and Wall, L.L. (2024) 'Menstrual hygiene management interventions and their effects on schoolgirls' menstrual hygiene experiences in low and middle countries: a systematic review', PLoS ONE, 19(8), e0302523. Available at: https://doi.org/10.1371/journal.pone.0302523"},
   {key:"cga2023", text:"CGA Technologies (2023) Wi De Ya, One Tablet per School: project report 2022/23. Freetown: Teaching Service Commission."},
   {key:"cluver2018", text:"Cluver, L.D., Meinck, F., Steinert, J.I., Shenderovich, Y., Doubt, J., Herrero Romero, R. et al. (2018) 'Parenting for Lifelong Health: a pragmatic cluster randomised controlled trial of a non-commercialised parenting programme for adolescents and their families in South Africa', BMJ Global Health, 3(1), e000539. Available at: https://doi.org/10.1136/bmjgh-2017-000539"},
+  {key:"corus2026a", text:"Corus International (2026) GISI pilot impact report. Internal report, April 2026."},
+  {key:"corus2026b", text:"Corus International (2026) GISI 2 endline evaluation. Internal report, draft, July 2026."},
+  {key:"corus2026c", text:"Corus International (2026) GISI2 dashboards: Wi De Ya attendance, Sierra Leone, school year 2025/26. Internal dashboard, October 2026."},
   {key:"duflo2012", text:"Duflo, E., Hanna, R. and Ryan, S.P. (2012) 'Incentives work: getting teachers to come to school', American Economic Review, 102(4), pp. 1241-1278. Available at: https://doi.org/10.1257/aer.102.4.1241"},
   {key:"geeap2023", text:"Global Education Evidence Advisory Panel (GEEAP) (2023) 2023 cost-effective approaches to improve global learning. Washington, DC: World Bank, FCDO, UNICEF and USAID. Available at: https://documents1.worldbank.org/curated/en/099008110232520373/pdf/IDU-9401bfdd-f4ff-486b-84b4-570be4f65543.pdf"},
   {key:"haimovich2021", text:"Haimovich, F., Vazquez, E. and Adelman, M. (2021) Scalable early warning systems for school dropout prevention: evidence from a 4.000-school randomized controlled trial. Policy Research Working Paper 9685. Washington, DC: World Bank. Available at: https://hdl.handle.net/10986/35722"},
+  {key:"hanushek2012", text:"Hanushek, E.A. and Woessmann, L. (2012) 'Do better schools lead to more growth? Cognitive skills, economic outcomes, and causation', Journal of Economic Growth, 17(4), pp. 267-321. Available at: https://doi.org/10.1007/s10887-012-9081-x"},
   {key:"idinsight2018", text:"IDinsight (2018) Educate Girls Development Impact Bond: final evaluation report. San Francisco: IDinsight. Available at: https://golab.bsg.ox.ac.uk/documents/ID_Insight_2018_Educate_Girls_Development_Impact_Bond_-_Final_Evaluation_Report.pdf"},
   {key:"ici2021", text:"International Cocoa Initiative (ICI) (2021) Effectiveness review of child labour monitoring and remediation systems in the West African cocoa sector. Geneva: ICI. Available at: https://cocoainitiative.org/sites/default/files/ICI-CLMRS-Effectiveness-Review_EN.pdf"},
   {key:"kazianga2013", text:"Kazianga, H., Levy, D., Linden, L.L. and Sloan, M. (2013) 'The effects of girl-friendly schools: evidence from the BRIGHT school construction program in Burkina Faso', American Economic Journal: Applied Economics, 5(3), pp. 41-62. Available at: https://doi.org/10.1257/app.5.3.41"},
@@ -717,6 +757,7 @@ var DATA = {
   {key:"muralidharan2017", text:"Muralidharan, K., Das, J., Holla, A. and Mohpal, A. (2017) 'The fiscal cost of weak governance: evidence from teacher absence in India', Journal of Public Economics, 145, pp. 116-135. Available at: https://doi.org/10.1016/j.jpubeco.2016.11.005"},
   {key:"muralidharan2021", text:"Muralidharan, K., Niehaus, P., Sukhtankar, S. and Weaver, J. (2021) 'Improving last-mile service delivery using phone-based monitoring', American Economic Journal: Applied Economics, 13(2), pp. 52-82. Available at: https://doi.org/10.1257/app.20190783"},
   {key:"phillipshoward2016", text:"Phillips-Howard, P.A., Nyothach, E., ter Kuile, F.O., Omoto, J., Wang, D., Zeh, C. et al. (2016) 'Menstrual cups and sanitary pads to reduce school attrition, and sexually transmitted and reproductive tract infections: a cluster randomised controlled feasibility study in rural western Kenya', BMJ Open, 6(11), e013229. Available at: https://doi.org/10.1136/bmjopen-2016-013229"},
+  {key:"psacharopoulos2018", text:"Psacharopoulos, G. and Patrinos, H.A. (2018) Returns to investment in education: a decennial review of the global literature. Policy Research Working Paper 8402. Washington, DC: World Bank. Available at: https://documents1.worldbank.org/curated/en/442521523465644318/pdf/WPS8402.pdf"},
   {key:"pugatch2014", text:"Pugatch, T. and Schroeder, E. (2014) 'Incentives for teacher relocation: evidence from the Gambian hardship allowance', Economics of Education Review, 41, pp. 120-136. Available at: https://doi.org/10.1016/j.econedurev.2014.04.003"},
   {key:"reinikka2005", text:"Reinikka, R. and Svensson, J. (2005) 'Fighting corruption to improve schooling: evidence from a newspaper campaign in Uganda', Journal of the European Economic Association, 3(2-3), pp. 259-267. Available at: https://econpapers.repec.org/RePEc:tpr:jeurec:v:3:y:2005:i:2-3:p:259-267"}
  ]
@@ -803,7 +844,7 @@ function setItem(id, value){
   state.alloc=next;
 }
 function allocCents(cents, pcts, ids){
-  var raw=ids.map(function(i){return cents*pcts[i]/100;});
+  var raw=ids.map(function(i){return cents*(pcts[i]||0)/100;});
   var out=raw.map(function(x){return Math.floor(x);});
   var rem=cents-out.reduce(function(a,b){return a+b;},0);
   var order=raw.map(function(x,k){return {k:k,f:x-Math.floor(x)};}).sort(function(a,b){return b.f-a.f;});
@@ -851,7 +892,7 @@ function brief(p, d){
 function groupShares(alloc, parts){
   var lp={}, lc={};
   DATA.groups.forEach(function(G){lp[G.id]=0;lc[G.id]=0;});
-  ITEMS.forEach(function(p,i){lp[p.group]+=alloc[p.id];if(parts)lc[p.group]+=parts[i];});
+  ITEMS.forEach(function(p,i){lp[p.group]+=(alloc[p.id]||0);if(parts)lc[p.group]+=parts[i];});
   return {pct:lp, cents:lc};
 }
 function coreStatus(alloc){
@@ -869,6 +910,7 @@ function coreStatus(alloc){
 }
 function evShare(alloc, keys){return ITEMS.reduce(function(s,p){return s+(keys.indexOf(p.ev)>=0?alloc[p.id]:0);},0);}
 function notRunShare(alloc){return ITEMS.reduce(function(s,p){return s+(p.status==="not-run"?alloc[p.id]:0);},0);}
+function resultShare(alloc, tier){return ITEMS.reduce(function(s,p){var r=DATA.results[p.id]||[];return s+(r.some(function(x){return x.tier===tier;})?(alloc[p.id]||0):0);},0);}
 function matchPkg(alloc){var m=DATA.packages.filter(function(k){return IDS.every(function(i){return (k.mix[i]||0)===alloc[i];});});return m.length?m[0]:null;}
 function intLabels(ids){return ids.map(function(i){return lower1(INT[i].label);});}
 
@@ -992,7 +1034,7 @@ function build(){
       v.appendChild(top);v.appendChild(el("p",{"class":"iunits",id:"un-"+p.id}));
       row.appendChild(v);
       var more=el("div",{"class":"more"});
-      var tg=el("button",{type:"button","class":"toggle","aria-expanded":"false","aria-controls":"det-"+p.id},"More: what it pays for, why, research");
+      var tg=el("button",{type:"button","class":"toggle","aria-expanded":"false","aria-controls":"det-"+p.id},"More: what it pays for, why it matters and the research");
       var det=el("div",{"class":"detail",id:"det-"+p.id,hidden:""});
       var c1=el("div");c1.appendChild(el("h5",null,"What it pays for"));c1.appendChild(el("p",null,p.what));if(p.why){c1.appendChild(el("h5",null,"Why it matters"));c1.appendChild(el("p",null,p.why));}
       var c2=el("div");c2.appendChild(el("h5",null,"What the research says"));c2.appendChild(el("p",{"class":"ev"},"Evidence: "+DATA.evidence[p.ev]));c2.appendChild(el("p",null,p.evidence));
@@ -1029,6 +1071,12 @@ function build(){
     });
     fq.appendChild(d);
   });
+  var rl=document.getElementById("resultsList");
+  ITEMS.forEach(function(p){var r=DATA.results[p.id];if(!r)return;
+    var d=el("div",{"class":"resitem"});d.appendChild(el("h4",{style:"font-size:17px;margin:14px 0 4px"},p.label));
+    var ul=el("ul");DATA.tiers.forEach(function(t){r.filter(function(x){return x.tier===t;}).forEach(function(x){var li=el("li");li.appendChild(el("strong",null,t+": "));li.appendChild(document.createTextNode(x.text));ul.appendChild(li);});});
+    d.appendChild(ul);rl.appendChild(d);});
+  var lt=document.getElementById("longTerm");DATA.longTerm.forEach(function(x){var pp=el("p");pp.appendChild(el("strong",null,x.title+": "));pp.appendChild(document.createTextNode(x.text));lt.appendChild(pp);});
   var ol=document.getElementById("refs");DATA.references.forEach(function(r){ol.appendChild(el("li",null,r.text));});
 }
 
@@ -1065,7 +1113,7 @@ function render(){
     document.getElementById("ill-"+p.id).textContent=b.illus;
     var hits=state.interests.filter(function(i){return p.lens.indexOf(i)>=0;}), badge=document.getElementById("hl-"+p.id);
     document.getElementById("item-"+p.id).classList.toggle("hl",hits.length>0);
-    if(hits.length){badge.textContent="Matches: "+intLabels(hits).join("; ");badge.removeAttribute("hidden");}
+    if(hits.length){badge.textContent="Matches: "+listJoin(intLabels(hits))+".";badge.removeAttribute("hidden");}
     else{badge.textContent="";badge.setAttribute("hidden","");}
     if(pct>0){
       var tr=el("tr",{"class":"sumitem"});
@@ -1097,7 +1145,7 @@ function render(){
     document.getElementById("fi-"+G.id).textContent=gp?"These parts share this section's "+gp+"%, "+money(gs.cents[G.id])+". Each shows its share of the whole gift.":"Give this section a share with the slider above first.";
   });
   document.querySelectorAll("input[name=pkgOpt]").forEach(function(r){r.checked=!!pkg&&r.value===pkg.id;});
-  DATA.packages.forEach(function(k){document.getElementById("po-"+k.id).textContent=money(cents)+" could pay for: "+topLines(k.mix,cents,3).map(lower1).join("; ")+".";});
+  DATA.packages.forEach(function(k){document.getElementById("po-"+k.id).textContent=money(cents)+" could pay for all of these together: "+listJoin(topLines(k.mix,cents,3).map(lower1))+". "+resultShare(k.mix,"GISI")+"% of it goes to parts with GISI results.";});
   document.getElementById("ownMix").hidden=!!pkg;
   document.getElementById("reading").textContent=pkg?pkg.name+": "+pkg.purpose:reading(gs.pct);
   var core=coreStatus(state.alloc), ce=document.getElementById("core");
@@ -1111,7 +1159,7 @@ function render(){
   });
 
   renderGoal();
-  var ti=document.getElementById("tInt");ti.textContent=state.interests.length?intLabels(state.interests).join("; "):"None chosen";
+  var ti=document.getElementById("tInt");ti.textContent=state.interests.length?listJoin(intLabels(state.interests)):"None chosen";
   var tp=document.getElementById("tPkg");tp.value=pkg?pkg.name:"Own mix";
 
   clearTimeout(liveTimer);
@@ -1151,8 +1199,7 @@ function renderProfiles(cents){
     var ul=el("ul");its.forEach(function(p){ul.appendChild(el("li",null,p.label+(p.status==="not-run"?" (not run yet)":"")));});card.appendChild(ul);
     if(I.gap) card.appendChild(el("p",{"class":"gap"},I.gap));
     var w=el("div",{"class":"with"});
-    w.appendChild(el("p",{style:"margin:0 0 4px;font-weight:700"},money(cents)+" in the "+k.name+" package could pay for:"));
-    var ul2=el("ul");topLines(k.mix,cents,3).forEach(function(t){ul2.appendChild(el("li",null,t));});w.appendChild(ul2);
+    w.appendChild(el("p",{style:"margin:0 0 8px"},money(cents)+" in the "+k.name+" package could pay for all of these together: "+listJoin(topLines(k.mix,cents,3).map(lower1))+"."));
     var b=el("button",{type:"button","class":"chip sm"},"Use the "+k.name+" package");
     b.addEventListener("click",function(){openPkg(k.id);});w.appendChild(b);
     card.appendChild(w);
@@ -1191,6 +1238,8 @@ function renderCompare(cents){
     row(p.label+(p.status==="not-run"?" (not yet run)":""),data.map(function(d){return (d.k.mix[p.id]||0)>0?brief(p,d.parts[i]/100):"-";}));
   });
   row("Checks",data.map(function(){return "";}),"band");
+  row("Results",data.map(function(){return "";}),"band");
+  DATA.tiers.forEach(function(t){row("On parts with "+(t==="GISI"?"GISI results":t==="Other studies"?"results from other studies":"value-for-money results"),data.map(function(d){return resultShare(d.k.mix,t)+"% of the gift";}));});
   row("Strong or moderate research",data.map(function(d){return evShare(d.k.mix,["strong","moderate"])+"% of the gift";}));
   row("Not yet run in GISI",data.map(function(d){return notRunShare(d.k.mix)+"% of the gift";}));
   row("Has GISI basics",data.map(function(d){return coreStatus(d.k.mix).short;}));
@@ -1241,14 +1290,14 @@ function addEntry(){
   if(!(isFinite(amt)&&amt>0)){tStatus("Enter the amount raised or pledged, in US$.");document.getElementById("tAmt").focus();return;}
   LOG.push({date:clean(document.getElementById("tDate").value), event:ev, by:clean(document.getElementById("tBy").value),
     cents:Math.round(amt*100), status:document.getElementById("tStatus").value,
-    interests:state.interests.length?intLabels(state.interests).join("; "):"None chosen", pkg:document.getElementById("tPkg").value});
+    interests:state.interests.length?listJoin(intLabels(state.interests)):"None chosen", pkg:document.getElementById("tPkg").value});
   ["tEvent","tAmt"].forEach(function(id){document.getElementById(id).value="";});
   tStatus("Added: "+ev+", "+money(Math.round(amt*100))+". The record has "+LOG.length+(LOG.length===1?" entry.":" entries."));
   renderLog();
 }
 function sumBy(key){
   var o={};LOG.forEach(function(e){
-    var ks=key==="interests"?e.interests.split("; "):[e[key]];
+    var ks=key==="interests"?(e.interests==="None chosen"?["None chosen"]:DATA.interests.map(function(I){return lower1(I.label);}).filter(function(l){return e.interests.indexOf(l)>=0;})):[e[key]];
     ks.forEach(function(k){o[k]=(o[k]||0)+e.cents;});
   });return o;
 }
@@ -1297,16 +1346,14 @@ function logSummary(){
   L.push("");
   L.push("Dear education team, here is what is working for us.");
   L.push("");
-  L.push("Amount potentially attributable to education: "+money(all)+" ("+DATA.record.statuses.map(function(s){return lower1(s)+" "+money(st[s]||0);}).join(", ")+")");
+  L.push("Amount potentially attributable to education: "+money(all)+" ("+listJoin(DATA.record.statuses.map(function(s){return lower1(s)+" "+money(st[s]||0);}))+")");
   L.push("Package type selling best: "+(bs?bs.name+" ("+money(bs.cents)+")":"none recorded yet"));
   var wk=Object.keys(wi).filter(function(k){return k!=="None chosen";}).sort(function(a,b){return wi[b]-wi[a];});
-  L.push("What donors wanted to help: "+(wk.length?wk.map(function(k){return k+" ("+money(wi[k])+")";}).join("; "):"not recorded"));
+  L.push("What donors wanted to help: "+(wk.length?listJoin(wk.map(function(k){return k+" ("+money(wi[k])+")";})):"not recorded"));
   L.push("");
   L.push("Events:");
   if(!LOG.length) L.push("- None yet");
   LOG.forEach(function(e){L.push("- "+(e.date||"no date")+", "+e.event+(e.by?", raised by "+e.by:"")+": "+money(e.cents)+", "+lower1(e.status)+". Package type: "+e.pkg+". Who to help: "+e.interests+".");});
-  L.push("");
-  L.push("Gifts stay unrestricted within Corus.");
   return L.join("\n");
 }
 function pasteEntries(){
