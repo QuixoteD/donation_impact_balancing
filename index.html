@@ -265,10 +265,6 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
     <p class="lead" id="storyLead"></p>
     <div id="storyBody" class="measure"></div>
     <ul class="facts" id="facts" aria-label="Key figures"></ul>
-    <div class="note" role="note" aria-labelledby="useh">
-      <h2 id="useh">How gifts are used</h2>
-      <p>Gifts from the public go to Corus's unrestricted funds. This page shows what a gift could pay for. It does not restrict the gift and does not promise how it will be spent.</p>
-    </div>
     <p class="hint" style="margin-top:18px">For Corus fundraising staff. Work through the five steps with a donor or a fundraising partner.</p>
   </div></section>
 
@@ -444,7 +440,7 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
    cost, why, evidence (display text).
    ===================================================================== */
 var DATA = {
- version: "Version 11.3, 2 December 2026",
+ version: "Version 11.4, 2 December 2026",
 
  groups: [
   {id:"family", short:"girls and families", name:"With girls and families", color:"#ff6b00", tint:"#FFF0E6",
@@ -689,8 +685,6 @@ var DATA = {
    a:["Wi De Ya, the Ministry's attendance records, is how GISI finds the girl who has stopped attending. The Ministry keeps the records after the programme ends."]},
   {q:"How much does it cost to keep a girl in school for a year?",
    a:["@CASHYEAR"]},
-  {q:"Can a donor choose exactly where a gift goes?",
-   a:["Under Corus policy, gifts raised from the public go to unrestricted funds. The mix on this page shows where a donor's support is directed in spirit; it does not restrict the gift. Questions about restricted gifts go to the Corus fundraising team."]}
  ],
 
  references: [
@@ -1307,8 +1301,6 @@ function logSummary(){
   L.push("Events:");
   if(!LOG.length) L.push("- None yet");
   LOG.forEach(function(e){L.push("- "+(e.date||"no date")+", "+e.event+(e.by?", raised by "+e.by:"")+": "+money(e.cents)+", "+lower1(e.status)+". Package type: "+e.pkg+". Who to help: "+e.interests+".");});
-  L.push("");
-  L.push("Gifts stay unrestricted within Corus.");
   return L.join("\n");
 }
 function pasteEntries(){
