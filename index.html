@@ -799,7 +799,7 @@ function setItem(id, value){
   state.alloc=next;
 }
 function allocCents(cents, pcts, ids){
-  var raw=ids.map(function(i){return cents*pcts[i]/100;});
+  var raw=ids.map(function(i){return cents*(pcts[i]||0)/100;});
   var out=raw.map(function(x){return Math.floor(x);});
   var rem=cents-out.reduce(function(a,b){return a+b;},0);
   var order=raw.map(function(x,k){return {k:k,f:x-Math.floor(x)};}).sort(function(a,b){return b.f-a.f;});
