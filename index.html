@@ -440,7 +440,7 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
    cost, why, evidence (display text).
    ===================================================================== */
 var DATA = {
- version: "Version 11.4, 2 December 2026",
+ version: "Version 11.5, 2 December 2026",
 
  groups: [
   {id:"family", short:"girls and families", name:"With girls and families", color:"#ff6b00", tint:"#FFF0E6",
@@ -847,7 +847,7 @@ function brief(p, d){
 function groupShares(alloc, parts){
   var lp={}, lc={};
   DATA.groups.forEach(function(G){lp[G.id]=0;lc[G.id]=0;});
-  ITEMS.forEach(function(p,i){lp[p.group]+=alloc[p.id];if(parts)lc[p.group]+=parts[i];});
+  ITEMS.forEach(function(p,i){lp[p.group]+=(alloc[p.id]||0);if(parts)lc[p.group]+=parts[i];});
   return {pct:lp, cents:lc};
 }
 function coreStatus(alloc){
@@ -988,7 +988,7 @@ function build(){
       v.appendChild(top);v.appendChild(el("p",{"class":"iunits",id:"un-"+p.id}));
       row.appendChild(v);
       var more=el("div",{"class":"more"});
-      var tg=el("button",{type:"button","class":"toggle","aria-expanded":"false","aria-controls":"det-"+p.id},"More: what it pays for, why, research");
+      var tg=el("button",{type:"button","class":"toggle","aria-expanded":"false","aria-controls":"det-"+p.id},"More: what it pays for, why it matters and the research");
       var det=el("div",{"class":"detail",id:"det-"+p.id,hidden:""});
       var c1=el("div");c1.appendChild(el("h5",null,"What it pays for"));c1.appendChild(el("p",null,p.what));if(p.why){c1.appendChild(el("h5",null,"Why it matters"));c1.appendChild(el("p",null,p.why));}
       var c2=el("div");c2.appendChild(el("h5",null,"What the research says"));c2.appendChild(el("p",{"class":"ev"},"Evidence: "+DATA.evidence[p.ev]));c2.appendChild(el("p",null,p.evidence));
@@ -1061,7 +1061,7 @@ function render(){
     document.getElementById("ill-"+p.id).textContent=b.illus;
     var hits=state.interests.filter(function(i){return p.lens.indexOf(i)>=0;}), badge=document.getElementById("hl-"+p.id);
     document.getElementById("item-"+p.id).classList.toggle("hl",hits.length>0);
-    if(hits.length){badge.textContent="Matches: "+intLabels(hits).join("; ");badge.removeAttribute("hidden");}
+    if(hits.length){badge.textContent="Matches: "+listJoin(intLabels(hits))+".";badge.removeAttribute("hidden");}
     else{badge.textContent="";badge.setAttribute("hidden","");}
     if(pct>0){
       var tr=el("tr",{"class":"sumitem"});
@@ -1093,7 +1093,7 @@ function render(){
     document.getElementById("fi-"+G.id).textContent=gp?"These parts share this section's "+gp+"%, "+money(gs.cents[G.id])+". Each shows its share of the whole gift.":"Give this section a share with the slider above first.";
   });
   document.querySelectorAll("input[name=pkgOpt]").forEach(function(r){r.checked=!!pkg&&r.value===pkg.id;});
-  DATA.packages.forEach(function(k){document.getElementById("po-"+k.id).textContent=money(cents)+" could pay for: "+topLines(k.mix,cents,3).map(lower1).join("; ")+".";});
+  DATA.packages.forEach(function(k){document.getElementById("po-"+k.id).textContent=money(cents)+" could pay for all of these together: "+listJoin(topLines(k.mix,cents,3).map(lower1))+".";});
   document.getElementById("ownMix").hidden=!!pkg;
   document.getElementById("reading").textContent=pkg?pkg.name+": "+pkg.purpose:reading(gs.pct);
   var core=coreStatus(state.alloc), ce=document.getElementById("core");
@@ -1107,7 +1107,7 @@ function render(){
   });
 
   renderGoal();
-  var ti=document.getElementById("tInt");ti.textContent=state.interests.length?intLabels(state.interests).join("; "):"None chosen";
+  var ti=document.getElementById("tInt");ti.textContent=state.interests.length?listJoin(intLabels(state.interests)):"None chosen";
   var tp=document.getElementById("tPkg");tp.value=pkg?pkg.name:"Own mix";
 
   clearTimeout(liveTimer);
@@ -1147,8 +1147,7 @@ function renderProfiles(cents){
     var ul=el("ul");its.forEach(function(p){ul.appendChild(el("li",null,p.label+(p.status==="not-run"?" (not run yet)":"")));});card.appendChild(ul);
     if(I.gap) card.appendChild(el("p",{"class":"gap"},I.gap));
     var w=el("div",{"class":"with"});
-    w.appendChild(el("p",{style:"margin:0 0 4px;font-weight:700"},money(cents)+" in the "+k.name+" package could pay for:"));
-    var ul2=el("ul");topLines(k.mix,cents,3).forEach(function(t){ul2.appendChild(el("li",null,t));});w.appendChild(ul2);
+    w.appendChild(el("p",{style:"margin:0 0 8px"},money(cents)+" in the "+k.name+" package could pay for all of these together: "+listJoin(topLines(k.mix,cents,3).map(lower1))+"."));
     var b=el("button",{type:"button","class":"chip sm"},"Use the "+k.name+" package");
     b.addEventListener("click",function(){openPkg(k.id);});w.appendChild(b);
     card.appendChild(w);
@@ -1237,14 +1236,14 @@ function addEntry(){
   if(!(isFinite(amt)&&amt>0)){tStatus("Enter the amount raised or pledged, in US$.");document.getElementById("tAmt").focus();return;}
   LOG.push({date:clean(document.getElementById("tDate").value), event:ev, by:clean(document.getElementById("tBy").value),
     cents:Math.round(amt*100), status:document.getElementById("tStatus").value,
-    interests:state.interests.length?intLabels(state.interests).join("; "):"None chosen", pkg:document.getElementById("tPkg").value});
+    interests:state.interests.length?listJoin(intLabels(state.interests)):"None chosen", pkg:document.getElementById("tPkg").value});
   ["tEvent","tAmt"].forEach(function(id){document.getElementById(id).value="";});
   tStatus("Added: "+ev+", "+money(Math.round(amt*100))+". The record has "+LOG.length+(LOG.length===1?" entry.":" entries."));
   renderLog();
 }
 function sumBy(key){
   var o={};LOG.forEach(function(e){
-    var ks=key==="interests"?e.interests.split("; "):[e[key]];
+    var ks=key==="interests"?(e.interests==="None chosen"?["None chosen"]:DATA.interests.map(function(I){return lower1(I.label);}).filter(function(l){return e.interests.indexOf(l)>=0;})):[e[key]];
     ks.forEach(function(k){o[k]=(o[k]||0)+e.cents;});
   });return o;
 }
@@ -1293,10 +1292,10 @@ function logSummary(){
   L.push("");
   L.push("Dear education team, here is what is working for us.");
   L.push("");
-  L.push("Amount potentially attributable to education: "+money(all)+" ("+DATA.record.statuses.map(function(s){return lower1(s)+" "+money(st[s]||0);}).join(", ")+")");
+  L.push("Amount potentially attributable to education: "+money(all)+" ("+listJoin(DATA.record.statuses.map(function(s){return lower1(s)+" "+money(st[s]||0);}))+")");
   L.push("Package type selling best: "+(bs?bs.name+" ("+money(bs.cents)+")":"none recorded yet"));
   var wk=Object.keys(wi).filter(function(k){return k!=="None chosen";}).sort(function(a,b){return wi[b]-wi[a];});
-  L.push("What donors wanted to help: "+(wk.length?wk.map(function(k){return k+" ("+money(wi[k])+")";}).join("; "):"not recorded"));
+  L.push("What donors wanted to help: "+(wk.length?listJoin(wk.map(function(k){return k+" ("+money(wi[k])+")";})):"not recorded"));
   L.push("");
   L.push("Events:");
   if(!LOG.length) L.push("- None yet");
