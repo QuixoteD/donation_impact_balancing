@@ -255,7 +255,7 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
     <li><a href="#s2">2. Who to help</a></li>
     <li><a href="#s3">3. Package</a></li>
     <li><a href="#s4">4. Result</a></li>
-    <li><a href="#s5">5. Event and record</a></li>
+    <li><a href="#s5">5. Event and feedback</a></li>
     <li><a href="#faq">Donor questions</a></li>
     <li><a href="#notes">Sources</a></li>
   </ol></div></nav>
@@ -354,7 +354,7 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
   </section>
 
   <section class="step" id="s5" aria-labelledby="s5h"><div class="wrap">
-    <h2 id="s5h"><span class="num" aria-hidden="true">5</span>Plan an event and record what is raised</h2>
+    <h2 id="s5h"><span class="num" aria-hidden="true">5</span>Plan an event and tell us what works</h2>
     <div class="panel">
       <h3 id="goalh">Set a goal</h3>
       <p>See what the goal, and the money raised so far, would pay for in the mix above.</p>
@@ -374,15 +374,15 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
       <p>Time events to the GISI fundraising calendar: the Sierra Leone school year, the Christmas giving peak and the campaign dates set by the Corus fundraising team.</p>
     </div>
     <div class="panel">
-      <h3>Record money raised</h3>
-      <p>Gifts stay unrestricted within Corus. List the money raised where GISI was part of the conversation; the GISI team decides how much to count. Nothing is saved: copy the list before closing the page.</p>
+      <h3>Tell us what works</h3>
+      <p>Please let us know what is working for you. Use the form below to draft an email. Nothing is saved on this page.</p>
       <div class="fgrid">
         <div class="field"><label for="tDate">Date</label><input id="tDate" type="date"></div>
         <div class="field"><label for="tEvent">Event or campaign</label><input id="tEvent" type="text" maxlength="120" autocomplete="off"></div>
         <div class="field"><label for="tBy">Raised by</label><input id="tBy" type="text" maxlength="80" autocomplete="off"></div>
-        <div class="field"><label for="tAmt">Amount, US$</label><input id="tAmt" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field"><label for="tAmt">Amount potentially attributable to education, US$</label><input id="tAmt" type="number" min="0" step="0.01" inputmode="decimal"></div>
         <div class="field"><label for="tStatus">Status</label><select id="tStatus"></select></div>
-        <div class="field"><label for="tPkg">Package discussed</label><select id="tPkg"></select></div>
+        <div class="field"><label for="tPkg">Package type</label><select id="tPkg"></select></div>
         <div class="field"><span style="font-weight:700">Who the donor wants to help</span><span class="ro" id="tInt"></span></div>
       </div>
       <div class="btnrow"><button type="button" class="chip" id="tAdd">Add to the list</button></div>
@@ -390,7 +390,7 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
       <div class="totals" id="totals" aria-live="polite"></div>
       <div class="tscroll">
         <table id="logTable">
-          <caption class="sr">Money raised where GISI was part of the conversation</caption>
+          <caption class="sr">Money raised, by event</caption>
           <thead><tr><th scope="col">Date</th><th scope="col">Event or campaign</th><th scope="col">Raised by</th><th scope="col" class="n">Amount</th><th scope="col">Status</th><th scope="col">Who to help</th><th scope="col">Package</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
           <tbody id="logRows"></tbody>
         </table>
@@ -398,8 +398,8 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
       <div class="tscroll" id="breakdown"></div>
       <div class="btnrow">
         <button type="button" class="chip" id="cpTsv">Copy for a spreadsheet</button>
-        <button type="button" class="chip" id="cpSum">Copy summary for the education team</button>
-        <button type="button" class="chip" id="prLog">Print summary</button>
+        <button type="button" class="chip" id="cpSum">Copy the email</button>
+        <button type="button" class="chip" id="prLog">Print the email</button>
         <button type="button" class="chip" id="clrLog">Clear the list</button>
       </div>
       <p class="status" id="cpStatus" aria-live="polite"></p>
@@ -408,8 +408,8 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
         <div class="field"><label for="pasteBox">Paste a list copied for a spreadsheet</label><textarea id="pasteBox"></textarea></div>
         <div class="btnrow"><button type="button" class="chip" id="pasteGo">Add the pasted entries</button></div>
       </details>
-      <h4 style="font-size:17px;margin:18px 0 8px">Summary for the education team</h4>
-      <pre class="fsum" id="logPrint" tabindex="0" aria-label="Summary for the education team"></pre>
+      <h4 style="font-size:17px;margin:18px 0 8px">Draft email</h4>
+      <pre class="fsum" id="logPrint" tabindex="0" aria-label="Draft email to the education team"></pre>
     </div>
   </div></section>
 
@@ -452,7 +452,7 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
    cost, why, evidence (display text).
    ===================================================================== */
 var DATA = {
- version: "Version 11, 2 December 2026",
+ version: "Version 11.1, 2 December 2026",
 
  groups: [
   {id:"family", short:"girls and families", name:"With girls and families", color:"#ff6b00", tint:"#FFF0E6",
@@ -563,7 +563,7 @@ var DATA = {
  /* Income record categories. */
  record: {
   statuses:["Received","Pledged"],
-  columns:["Date","Event or campaign","Raised by","Amount (US$)","Status","Donor interests","Package"]
+  columns:["Date","Event or campaign","Raised by","Amount potentially attributable to education (US$)","Status","Who to help","Package type"]
  },
 
  items: [
@@ -1030,7 +1030,7 @@ function build(){
   var pk=document.getElementById("tPkg");DATA.packages.forEach(function(k){option(pk,k.name,k.name);});option(pk,"Own mix","Own mix");option(pk,"None","None");
   document.getElementById("tAdd").addEventListener("click",addEntry);
   document.getElementById("cpTsv").addEventListener("click",function(){copyText(logTsv(),"Record copied. Paste it into a spreadsheet.");});
-  document.getElementById("cpSum").addEventListener("click",function(){copyText(logSummary(),"Summary copied. Paste it into an email to the education team.");});
+  document.getElementById("cpSum").addEventListener("click",function(){copyText(logSummary(),"Email copied. Paste it into a new email.");});
   document.getElementById("prLog").addEventListener("click",printLog);
   document.getElementById("clrLog").addEventListener("click",function(){if(!LOG.length)return;if(window.confirm("Clear all "+LOG.length+" entries? Copy the record first if you need it.")){LOG=[];renderLog();cpStatus("Record cleared.");}});
   document.getElementById("pasteGo").addEventListener("click",pasteEntries);
@@ -1284,13 +1284,14 @@ function renderLog(){
   var st=sumBy("status"), all=LOG.reduce(function(s,e){return s+e.cents;},0);
   var tot=document.getElementById("totals");tot.innerHTML="";
   function box(label,c){var d=el("div",{"class":"tot"});d.appendChild(el("strong",null,money(c)));d.appendChild(document.createTextNode(label));tot.appendChild(d);}
-  box("Recorded in total, "+LOG.length+(LOG.length===1?" entry":" entries"),all);
+  box("Potentially attributable to education, "+LOG.length+(LOG.length===1?" entry":" entries"),all);
   DATA.record.statuses.forEach(function(s){box(s,st[s]||0);});
+  var bs=bestSeller();if(bs){var d=el("div",{"class":"tot"});d.appendChild(el("strong",null,bs.name));d.appendChild(document.createTextNode("Package type selling best, "+money(bs.cents)));tot.appendChild(d);}
   var bd=document.getElementById("breakdown");bd.innerHTML="";
   if(LOG.length){
-    var t=el("table");t.appendChild(el("caption",{style:"text-align:left;font-weight:700;padding:10px 0"},"Breakdown (entries with several interests count under each)"));
+    var t=el("table");t.appendChild(el("caption",{style:"text-align:left;font-weight:700;padding:10px 0"},"What is selling (an entry with several choices counts under each)"));
     var tb=el("tbody");
-    [["Donor interest","interests"],["Package","pkg"]].forEach(function(g){
+    [["Package type","pkg"],["Who to help","interests"]].forEach(function(g){
       var o=sumBy(g[1]);Object.keys(o).forEach(function(k){var r=el("tr");r.appendChild(el("th",{scope:"row"},g[0]+": "+k));r.appendChild(el("td",{"class":"n"},money(o[k])));tb.appendChild(r);});
     });
     t.appendChild(tb);bd.appendChild(t);
@@ -1302,21 +1303,27 @@ function logTsv(){
   LOG.forEach(function(e){L.push([e.date,e.event,e.by,(e.cents/100).toFixed(2),e.status,e.interests,e.pkg].join("\t"));});
   return L.join("\n");
 }
+function bestSeller(){
+  var o=sumBy("pkg"), best=null;
+  Object.keys(o).forEach(function(k){if(k!=="None"&&(!best||o[k]>best.cents))best={name:k,cents:o[k]};});
+  return best;
+}
 function logSummary(){
-  var L=[], all=LOG.reduce(function(s,e){return s+e.cents;},0), st=sumBy("status");
-  L.push("GISI-influenced income: summary for the Corus education team");
-  L.push("Draft for discussion. "+DATA.version+".");
-  L.push("Prepared: "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}));
+  var L=[], all=LOG.reduce(function(s,e){return s+e.cents;},0), st=sumBy("status"), bs=bestSeller(), wi=sumBy("interests");
+  L.push("Subject: GISI fundraising: what is working");
   L.push("");
-  L.push("Total: "+money(all)+" from "+LOG.length+(LOG.length===1?" entry":" entries"));
-  DATA.record.statuses.forEach(function(s){L.push("- "+s+": "+money(st[s]||0));});
+  L.push("Dear education team, here is what is working for us.");
   L.push("");
-  L.push("Entries:");
+  L.push("Amount potentially attributable to education: "+money(all)+" ("+DATA.record.statuses.map(function(s){return lower1(s)+" "+money(st[s]||0);}).join(", ")+")");
+  L.push("Package type selling best: "+(bs?bs.name+" ("+money(bs.cents)+")":"none recorded yet"));
+  var wk=Object.keys(wi).filter(function(k){return k!=="None chosen";}).sort(function(a,b){return wi[b]-wi[a];});
+  L.push("What donors wanted to help: "+(wk.length?wk.map(function(k){return k+" ("+money(wi[k])+")";}).join("; "):"not recorded"));
+  L.push("");
+  L.push("Events:");
   if(!LOG.length) L.push("- None yet");
-  LOG.forEach(function(e){L.push("- "+(e.date||"no date")+", "+e.event+(e.by?", raised by "+e.by:"")+": "+money(e.cents)+", "+lower1(e.status)+". Interests: "+e.interests+". Package: "+e.pkg+".");});
+  LOG.forEach(function(e){L.push("- "+(e.date||"no date")+", "+e.event+(e.by?", raised by "+e.by:"")+": "+money(e.cents)+", "+lower1(e.status)+". Package type: "+e.pkg+". Who to help: "+e.interests+".");});
   L.push("");
-  L.push("These gifts are unrestricted within Corus. This summary lists income raised in conversations where GISI featured, for the GISI team to attribute. It is not a restriction, an offer or a commitment on how any gift will be spent.");
-  L.push("This page did not store or send anything.");
+  L.push("Gifts stay unrestricted within Corus.");
   return L.join("\n");
 }
 function pasteEntries(){
