@@ -153,12 +153,10 @@ tfoot th,tfoot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:70
 .fsum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--mist);padding:14px;border-radius:8px;font-family:Consolas,"Courier New",monospace;font-size:16px;margin:0}
 details.paste summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 
-/* FAQ, ideas, notes */
+/* FAQ, notes */
 .faq details{border-bottom:1px solid var(--pale);padding:4px 0}
 .faq summary{cursor:pointer;font-weight:700;padding:11px 0}
 .faq details p{max-width:90ch}
-.ideas ul{padding-left:22px;max-width:90ch}
-.ideas li{margin:0 0 8px}
 .notes{padding-bottom:40px}
 .disc{max-width:90ch}
 ol.refs{padding-left:22px}
@@ -418,13 +416,7 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
     <div id="faqList"></div>
   </div></section>
 
-  <section class="step ideas" aria-labelledby="ideash"><div class="wrap">
-    <h2 id="ideash">Ideas under discussion</h2>
-    <p class="hint">Not priced and not on the menu yet.</p>
-    <ul id="ideaList"></ul>
-  </div></section>
-
-  <section class="step alt notes" id="notes" aria-labelledby="noteh"><div class="wrap">
+  <section class="step notes" id="notes" aria-labelledby="noteh"><div class="wrap">
     <h2 id="noteh">About the figures</h2>
     <p class="disc">Corus sets the prices, which include delivery. The page shows what a gift could buy. It does not show GISI's effect on attendance or learning; GISI's evaluation measures that. Most of the research comes from other countries, and "Why it matters" is Corus's view. Pupil numbers use national averages of about 257 pupils per school and 37 per teacher (MBSSE, 2025); some pupils are counted under more than one part. The packages are examples built from the same prices. Descriptions of the children GISI reaches this year come from the GISI programme team.</p>
     <h3 style="font-size:20px;margin:20px 0 10px">References</h3>
@@ -452,7 +444,7 @@ details.custom>summary{display:inline-flex;align-items:center;min-height:44px;cu
    cost, why, evidence (display text).
    ===================================================================== */
 var DATA = {
- version: "Version 11.1, 2 December 2026",
+ version: "Version 11.2, 2 December 2026",
 
  groups: [
   {id:"family", short:"girls and families", name:"With girls and families", color:"#ff6b00", tint:"#FFF0E6",
@@ -697,14 +689,6 @@ var DATA = {
    a:["@CASHYEAR"]},
   {q:"Can a donor choose exactly where a gift goes?",
    a:["Under Corus policy, gifts raised from the public go to unrestricted funds. The mix on this page shows where a donor's support is directed in spirit; it does not restrict the gift. Questions about restricted gifts go to the Corus fundraising team."]}
- ],
-
- ideas: [
-  "Teaching and learning materials for a school.",
-  "ICT equipment and training in a school; this may interest corporate donors.",
-  "Start-up capital or skills training for older girls.",
-  "Support to community learning centres (CLCs) for out-of-school children returning to learning.",
-  "Support for learners with disabilities, such as assistive devices or accessible facilities."
  ],
 
  references: [
@@ -1045,7 +1029,6 @@ function build(){
     });
     fq.appendChild(d);
   });
-  var il=document.getElementById("ideaList");DATA.ideas.forEach(function(t){il.appendChild(el("li",null,t+" No price; no evidence rating; for discussion only."));});
   var ol=document.getElementById("refs");DATA.references.forEach(function(r){ol.appendChild(el("li",null,r.text));});
 }
 
