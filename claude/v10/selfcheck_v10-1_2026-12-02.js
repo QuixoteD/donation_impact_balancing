@@ -8,7 +8,7 @@ const path = require("path");
 const { chromium } = require("playwright");
 
 const ROOT = path.resolve(__dirname, "..", "..");
-const V7 = path.join(ROOT, "index.html");
+const V7 = path.join(ROOT, "claude", "v07", "index_v07_2026-11-18.html");
 const V9 = path.join(__dirname, "gisi_allocation_dashboard_v10-1_draft_2026-12-02.html");
 const SHOTS = path.join(__dirname, "screens");
 // Prices for the two new items supplied by the user on 1 December 2026.
